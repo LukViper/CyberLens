@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 
 from cyberlens.http_parse import parse_access_log
 from cyberlens.patterns import IP_RE
@@ -19,6 +19,15 @@ _ACCESS_TS = re.compile(
 _FROM_IP = re.compile(r"\bfrom\s+(" + IP_RE.pattern + r")\b", re.I)
 _SRC_IP = re.compile(r"\bsrc=(" + IP_RE.pattern + r")\b", re.I)
 _FIREWALL_DPORT = re.compile(r"\bdport=(\d{1,5})\b", re.I)
+_AUDIT_TS = re.compile(r"msg=audit\((?P<epoch>\d+)(?:\.\d+)?:\d+\)")
+_SYSLOG_HOST = re.compile(
+    r"^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}\s+"
+    r"\d{2}:\d{2}:\d{2}\s+(?P<host>\S+)\s+"
+)
+_ISO_HOST = re.compile(
+    r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)?\s+(?P<host>\S+)"
+)
+_AUDIT_NODE = re.compile(r"\bnode=(?P<host>\S+)")
 _MONTHS = {
     "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
     "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12,
@@ -35,6 +44,7 @@ class LogContext:
     http_path: str | None
     user_agent: str | None
     format_name: str
+    host: str | None = None
 
 
 def parse_timestamp(line: str) -> tuple[datetime | None, str | None]:
@@ -72,7 +82,27 @@ def parse_timestamp(line: str) -> tuple[datetime | None, str | None]:
             return dt, text
         except ValueError:
             return None, text
+    m = _AUDIT_TS.search(line)
+    if m:
+        text = m.group(0)
+        try:
+            return datetime.fromtimestamp(int(m.group("epoch")), timezone.utc).replace(tzinfo=None), text
+        except (ValueError, OSError, OverflowError):
+            return None, text
     return None, None
+
+
+def parse_host(line: str) -> str | None:
+    m = _AUDIT_NODE.search(line)
+    if m:
+        return m.group("host")
+    m = _SYSLOG_HOST.search(line)
+    if m:
+        return m.group("host")
+    m = _ISO_HOST.search(line)
+    if m:
+        return m.group("host")
+    return None
 
 
 def parse_log_context(line: str) -> LogContext:
@@ -88,6 +118,7 @@ def parse_log_context(line: str) -> LogContext:
             http_path=req.decoded_path,
             user_agent=req.user_agent,
             format_name="access",
+            host=parse_host(line),
         )
     src = None
     m = _SRC_IP.search(line)
@@ -101,7 +132,14 @@ def parse_log_context(line: str) -> LogContext:
     m = _FIREWALL_DPORT.search(line)
     if m:
         dport = int(m.group(1))
-    fmt = "firewall" if "firewall:" in line.lower() or "action=DROP" in line else "syslog"
+    if parse_audit_needed(line):
+        fmt = "audit"
+    elif "firewall:" in line.lower() or "action=DROP" in line:
+        fmt = "firewall"
+    elif "dnsmasq" in line.lower() or " query[" in line.lower():
+        fmt = "dns"
+    else:
+        fmt = "syslog"
     return LogContext(
         source_ip=src,
         timestamp=ts,
@@ -111,7 +149,12 @@ def parse_log_context(line: str) -> LogContext:
         http_path=None,
         user_agent=None,
         format_name=fmt,
+        host=parse_host(line),
     )
+
+
+def parse_audit_needed(line: str) -> bool:
+    return "msg=audit(" in line
 
 
 def access_ignore_spans(line: str) -> list[tuple[int, int]]:

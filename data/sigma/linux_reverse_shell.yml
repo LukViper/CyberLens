@@ -1,0 +1,15 @@
+title: Reverse Shell Command Line
+id: 8f3c1a20-6b44-4d1e-9c11-cyberlens0006
+status: stable
+kind: reverse_shell
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+      - /dev/tcp/
+      - bash -i
+      - socket.socket
+  condition: selection
+level: critical

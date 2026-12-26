@@ -1,0 +1,18 @@
+title: Possible Webshell Command Request
+id: 8f3c1a20-6b44-4d1e-9c11-cyberlens0005
+status: stable
+kind: command_injection
+logsource:
+  category: webserver
+detection:
+  selection_path:
+    cs-uri-stem|contains: /uploads/
+  selection_php:
+    cs-uri-stem|endswith: .php
+  selection_cmd:
+    cs-uri-query|contains:
+      - 'c='
+      - 'cmd='
+      - 'command='
+  condition: selection_path and selection_php and selection_cmd
+level: high

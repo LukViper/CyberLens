@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from cyberlens.correlate import _SCANNER_UA, _SENSITIVE_PATH
+from cyberlens.host_detect import is_routine_sudo
 from cyberlens.log_context import parse_log_context
 from cyberlens.redact import mask_secrets
 from cyberlens.schema import AnalysisResult, Entity, Finding, FindingStatus, NormalizedEvent
@@ -40,7 +41,9 @@ def event_is_benign(
         return False
     if finding.status in {FindingStatus.ALERT, FindingStatus.CANDIDATE, FindingStatus.CONFIRMED}:
         return False
-    if event.event_type.value in {"AUTHENTICATION_FAILURE", "PRIVILEGE_ESCALATION"}:
+    if event.event_type.value == "AUTHENTICATION_FAILURE":
+        return False
+    if event.event_type.value == "PRIVILEGE_ESCALATION" and not is_routine_sudo(event.raw_text):
         return False
     if mask_secrets(event.raw_text) != event.raw_text:
         return False
@@ -60,6 +63,9 @@ def group_key(event: NormalizedEvent, finding: Finding) -> tuple:
         ua = ctx.user_agent or ""
         if _SCANNER_UA.search(ua) or _SENSITIVE_PATH.search(path):
             template = f"path-enum:{ctx.source_ip or ''}"
+        elif attacks:
+            # Keep distinct payloads visible; UNION-with-comments and SLEEP share a path.
+            template = ctx.http_path or path
         else:
             template = _PATH_ID.sub("#", path)
     else:

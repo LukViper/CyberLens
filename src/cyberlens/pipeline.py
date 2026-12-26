@@ -5,7 +5,21 @@ import json
 import uuid
 from pathlib import Path
 
-from cyberlens import attack_detect, correlate, t1_normalize, t2_ner, t3_slots, t4_link, t5_rank, t6_explain
+from cyberlens import (
+    attack_detect,
+    baseline,
+    correlate,
+    dns_detect,
+    host_detect,
+    sigma_engine,
+    t1_normalize,
+    t2_ner,
+    t3_slots,
+    t4_link,
+    t5_rank,
+    t6_explain,
+)
+from cyberlens.audit_parse import join_audit_lines
 from cyberlens.log_context import access_ignore_spans, parse_log_context, span_ignored
 from cyberlens.kb import KnowledgeBase, KnowledgeBaseError
 from cyberlens.options import PipelineOptions
@@ -100,6 +114,10 @@ def analyze_text(
         "t6": t6_explain.MODEL_VERSION,
         "attack": attack_detect.MODEL_VERSION,
         "corr": correlate.MODEL_VERSION,
+        "host": host_detect.MODEL_VERSION,
+        "dns": dns_detect.MODEL_VERSION,
+        "baseline": baseline.MODEL_VERSION,
+        "sigma": sigma_engine.MODEL_VERSION,
     }
     digest = hashlib.sha256(text.encode("utf-8", errors="replace")).hexdigest()
 
@@ -110,8 +128,10 @@ def analyze_text(
         warnings.append("No input lines")
 
     kb_version = kb.version if kb else "kb-unavailable"
+    joined_audit = join_audit_lines(lines)
+    sigma_rules = sigma_engine.load_rules(root)
 
-    for line in lines:
+    for idx, line in enumerate(lines):
         if opts.skip_t1:
             etype, econf = EventType.UNRESOLVED, 0.0
         else:
@@ -119,7 +139,6 @@ def analyze_text(
         ents = t2_ner.extract_entities(line, backend=opts.ner_backend, data_dir=root)
         ents = t3_slots.extract_product_version_slots(line, ents)
         links = [] if opts.skip_linking or kb is None else t4_link.link_products(line, ents, kb)
-        attacks = attack_detect.detect_attacks(line)
         ctx = parse_log_context(line)
         event = NormalizedEvent(
             event_id=str(uuid.uuid4())[:8],
@@ -128,12 +147,35 @@ def analyze_text(
             event_type_confidence=round(econf, 3),
             entities=ents,
             product_links=links,
-            attacks=attacks,
+            attacks=[],
             model_versions=model_versions,
             source_ip=ctx.source_ip,
             timestamp=ctx.timestamp_text,
         )
         events.append(event)
+
+    commands = {
+        events[idx].event_id: joined.command
+        for idx, joined in joined_audit.items()
+        if joined.command
+    }
+    host_baseline = baseline.fit_baseline(events, commands)
+
+    for idx, event in enumerate(events):
+        line = event.raw_text
+        joined = joined_audit.get(idx)
+        attacks = attack_detect.detect_attacks(line)
+        attacks.extend(host_detect.detect_host(line, joined))
+        attacks.extend(dns_detect.detect_dns_line(line))
+        attacks.extend(sigma_engine.detect_sigma(line, sigma_rules, joined))
+        attacks.extend(
+            baseline.score_event(
+                event,
+                host_baseline,
+                joined.command if joined else None,
+            )
+        )
+        event.attacks = _dedupe_hits(attacks)
 
         ranked = []
         if kb is not None and not kb_unavailable:
@@ -146,7 +188,7 @@ def analyze_text(
             )
             ranked = [c for c in ranked if kb.known_cve(c.cve_id)]
         conf = t6_explain.confidence_for(event, ranked)
-        status = finding_status(conf, len(ranked), n_attacks=len(attacks))
+        status = finding_status(conf, len(ranked), n_attacks=len(event.attacks))
         selected = ranked[0].cve_id if ranked and status not in {
             FindingStatus.INSUFFICIENT,
             FindingStatus.ALERT,
@@ -163,12 +205,15 @@ def analyze_text(
             model_versions=model_versions,
             status=status,
             support_events=[event.event_id],
-            attacks=list(attacks),
+            attacks=list(event.attacks),
         )
         finding = t6_explain.attach_explanation(event, finding)
         findings.append(finding)
 
         eid = event.event_id
+        ents = event.entities
+        links = event.product_links
+        etype = event.event_type
         if etype == EventType.UNRESOLVED:
             warnings.append(f"{eid}: Event type unresolved")
         if _has_software_cue(line) and not any(e.type in {"software", "version"} for e in ents):
@@ -177,10 +222,10 @@ def analyze_text(
             _has_software_cue(line) or any(e.type == "software" for e in ents)
         ):
             warnings.append(f"{eid}: Product identity unresolved")
-        if attacks:
-            kinds = ", ".join(sorted({a.kind for a in attacks}))
+        if event.attacks:
+            kinds = ", ".join(sorted({a.kind for a in event.attacks}))
             warnings.append(f"{eid}: Attack pattern detected ({kinds})")
-        if not ranked and not attacks and not kb_unavailable:
+        if not ranked and not event.attacks and not kb_unavailable:
             warnings.append(f"{eid}: Unable to establish a reliable finding")
 
     correlations = correlate.correlate(events, findings)
@@ -196,6 +241,18 @@ def analyze_text(
         warnings=warnings,
         correlations=correlations,
     )
+
+
+def _dedupe_hits(hits):
+    seen = set()
+    out = []
+    for hit in hits:
+        key = (hit.kind, hit.field, hit.evidence.lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(hit)
+    return out
 
 
 def analyze_file(

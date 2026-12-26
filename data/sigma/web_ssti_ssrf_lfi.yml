@@ -1,0 +1,19 @@
+title: Web SSTI SSRF PHP Filter And NoSQL Probe
+id: 8f3c1a20-6b44-4d1e-9c11-cyberlens0004
+status: stable
+kind: web_attack
+logsource:
+  category: webserver
+detection:
+  selection_ssti:
+    c-uri|contains: '{{'
+  selection_ssrf:
+    c-uri|contains:
+      - 169.254.169.254
+      - metadata.google.internal
+  selection_php:
+    c-uri|contains: php://filter
+  selection_nosql:
+    c-uri|contains: '[$ne]'
+  condition: 1 of selection_*
+level: high

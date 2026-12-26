@@ -15,7 +15,7 @@ _TOKEN = re.compile(r"[a-z0-9]+")
 # CVE-specific behaviour that can justify a candidate when the product version is absent.
 # A bare process/product mention (e.g. sshd) is not enough.
 _BEHAVIOUR: dict[str, tuple[str, ...]] = {
-    "CVE-2018-15473": ("user enumeration", "invalid user", "illegal user"),
+    # CVE-2018-15473 is version-gated only: failed logins do not show the server is enumerable.
     "CVE-2023-38408": ("ssh-agent", "pkcs11", "agent forwarding", "forwardagent"),
     "CVE-2021-41773": ("path traversal", "../", "..\\", "%2e%2e"),
     "CVE-2021-42013": ("path traversal", "../", "..\\", "%2e%2e"),

@@ -78,6 +78,8 @@ def format_score(text: str) -> tuple[EventType, float] | None:
         return EventType.AUTHENTICATION_SUCCESS, 0.96
     if "firewall:" in low or "action=drop" in low or "action=accept" in low:
         return EventType.NETWORK_CONNECTION, 0.9
+    if "dnsmasq" in low and "query[" in low:
+        return EventType.NETWORK_CONNECTION, 0.9
     if re.search(r"\bsudo(?:\[\d+\])?:", low):
         return EventType.PRIVILEGE_ESCALATION, 0.92
     return None
