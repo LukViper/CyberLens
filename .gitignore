@@ -36,6 +36,13 @@ report.html
 reports/eval_latest.json
 reports/error_taxonomy.json
 
+# AIT-LDS download, extract, and local eval artifacts
+ait/download/
+ait/data/
+ait/run.log
+ait/commit.txt
+ait/results/
+
 # Unused IDS feature dumps (not NLP text)
 Processed_datasets/
 Processed_datasets.zip

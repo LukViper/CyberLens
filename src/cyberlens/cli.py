@@ -30,6 +30,11 @@ def main(argv: list[str] | None = None) -> int:
     p_an.add_argument("--show-benign", action="store_true", help="Include benign lines in the analyst report")
     p_an.add_argument("--verbose", action="store_true", help="Print every event instead of a grouped summary")
     p_an.add_argument("--data-dir", type=Path, default=None)
+    p_an.add_argument(
+        "--baseline-until",
+        default=None,
+        help="Fit the host baseline only on events before this timestamp (YYYY-MM-DD HH:MM:SS)",
+    )
 
     p_ev = sub.add_parser("eval", help="Run baseline metrics on labeled datasets")
     p_ev.add_argument("--data-dir", type=Path, default=None)
@@ -68,7 +73,11 @@ def main(argv: list[str] | None = None) -> int:
         serve(host=args.host, port=args.port, data_dir=args.data_dir, db_path=args.db_path)
         return 0
 
-    opts = PipelineOptions(ner_backend=args.ner_backend, ranker=args.ranker)
+    opts = PipelineOptions(
+        ner_backend=args.ner_backend,
+        ranker=args.ranker,
+        baseline_until=args.baseline_until,
+    )
     source = args.path or "stdin"
     if args.path:
         result = analyze_file(Path(args.path), data_dir=args.data_dir, options=opts)

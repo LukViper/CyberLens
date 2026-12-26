@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import uuid
+from datetime import datetime
 from pathlib import Path
 
 from cyberlens import (
@@ -74,6 +75,35 @@ def _t5_version(options: PipelineOptions, data_dir: Path) -> str:
     if options.ranker == "ltr" or (options.ranker == "auto" and model_available(data_dir)):
         return LTR_VER
     return t5_rank.MODEL_VERSION
+
+
+def _parse_baseline_until(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    text = value.strip().replace("T", " ")
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(text, fmt)
+        except ValueError:
+            continue
+    raise ValueError(f"baseline_until must be YYYY-MM-DD[ HH:MM[:SS]], got {value!r}")
+
+
+def _baseline_training_events(
+    events: list[NormalizedEvent],
+    rule_hits: list[list],
+    cutoff: datetime | None,
+) -> list[NormalizedEvent]:
+    """Keep pre-attack, rule-clean lines out of the attack-contaminated fit set."""
+    trained: list[NormalizedEvent] = []
+    for event, hits in zip(events, rule_hits):
+        if hits:
+            continue
+        ts = parse_log_context(event.raw_text).timestamp
+        if cutoff is not None and ts is not None and ts >= cutoff:
+            continue
+        trained.append(event)
+    return trained
 
 
 def _has_software_cue(line: str) -> bool:
@@ -159,15 +189,26 @@ def analyze_text(
         for idx, joined in joined_audit.items()
         if joined.command
     }
-    host_baseline = baseline.fit_baseline(events, commands)
+    # First pass: signature/context rules. These hits must not train the baseline.
+    rule_hits: list[list] = []
+    for idx, event in enumerate(events):
+        joined = joined_audit.get(idx)
+        hits = attack_detect.detect_attacks(event.raw_text)
+        hits.extend(host_detect.detect_host(event.raw_text, joined))
+        hits.extend(dns_detect.detect_dns_line(event.raw_text))
+        hits.extend(sigma_engine.detect_sigma(event.raw_text, sigma_rules, joined))
+        rule_hits.append(hits)
+
+    cutoff = _parse_baseline_until(opts.baseline_until)
+    host_baseline = baseline.fit_baseline(
+        _baseline_training_events(events, rule_hits, cutoff),
+        commands,
+    )
 
     for idx, event in enumerate(events):
         line = event.raw_text
         joined = joined_audit.get(idx)
-        attacks = attack_detect.detect_attacks(line)
-        attacks.extend(host_detect.detect_host(line, joined))
-        attacks.extend(dns_detect.detect_dns_line(line))
-        attacks.extend(sigma_engine.detect_sigma(line, sigma_rules, joined))
+        attacks = list(rule_hits[idx])
         attacks.extend(
             baseline.score_event(
                 event,

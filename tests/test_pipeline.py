@@ -329,6 +329,22 @@ def test_php_extension_is_not_php_product():
     assert all((p.product_id or "") != "php" for p in result.events[0].product_links)
 
 
+def test_apache_error_timestamp_keeps_logged_year():
+    from cyberlens.log_context import parse_log_context
+
+    ctx = parse_log_context(
+        "[Mon Jan 24 04:36:57.123456 2022] [php7:error] [pid 1] [client 172.19.131.174:1] script"
+    )
+    assert ctx.timestamp is not None
+    assert ctx.timestamp.year == 2022
+    assert ctx.timestamp.hour == 4
+    eta = parse_log_context(
+        "guesses: 1  time: 0:00:37:09 100.00% (ETA: Mon Jan 24 04:36:57 2022)  c/s: 448"
+    )
+    assert eta.timestamp is not None
+    assert eta.timestamp.year == 2022
+
+
 def test_unsure_app_line_is_unresolved():
     result = analyze_text("2026-12-20 08:16:45 INFO app: user_id=192 action=view_profile status=success")
     assert result.events[0].event_type == EventType.UNRESOLVED
@@ -640,5 +656,23 @@ def test_linux_test3_context_dns_baseline_and_sigma():
     assert ssti.attacks
     docker_ci = next(e for e in result.events if 'a7="test"' in e.raw_text)
     assert docker_ci.attacks == []
+
+
+def test_baseline_until_excludes_post_cutoff_logins_from_fit():
+    history = [
+        f"Jan 24 02:{i:02d}:00 files01 sshd[1]: Accepted publickey for vsharma from 10.40.9.12 port 55000 ssh2: ED25519 SHA256:dummy1044"
+        for i in range(10, 20)
+    ]
+    # These later internal logins must not train the baseline when a cutoff is set.
+    after = [
+        f"Jan 24 04:{i:02d}:00 files01 sshd[1]: Accepted publickey for vsharma from 10.40.9.12 port 55000 ssh2: ED25519 SHA256:dummy1044"
+        for i in range(10, 20)
+    ]
+    attack = "Jan 24 04:30:00 files01 sshd[25407]: Accepted publickey for vsharma from 198.51.100.201 port 50444 ssh2: ED25519 SHA256:dummy0000"
+    result = analyze_text(
+        "\n".join(history + after + [attack]),
+        options=PipelineOptions(baseline_until="2026-01-24 03:01:00"),
+    )
+    assert "unusual_login" in {a.kind for a in result.events[-1].attacks}
 
 

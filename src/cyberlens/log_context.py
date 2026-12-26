@@ -16,6 +16,11 @@ _ACCESS_TS = re.compile(
     r"\[(?P<day>\d{2})/(?P<mon>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/"
     r"(?P<year>\d{4}):(?P<hms>\d{2}:\d{2}:\d{2})"
 )
+_ERROR_TS = re.compile(
+    r"\[(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+"
+    r"(?P<mon>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+"
+    r"(?P<day>\d{1,2})\s+(?P<hms>\d{2}:\d{2}:\d{2})(?:\.\d+)?\s+(?P<year>\d{4})\]"
+)
 _FROM_IP = re.compile(r"\bfrom\s+(" + IP_RE.pattern + r")\b", re.I)
 _SRC_IP = re.compile(r"\bsrc=(" + IP_RE.pattern + r")\b", re.I)
 _FIREWALL_DPORT = re.compile(r"\bdport=(\d{1,5})\b", re.I)
@@ -48,6 +53,19 @@ class LogContext:
 
 
 def parse_timestamp(line: str) -> tuple[datetime | None, str | None]:
+    m = _ERROR_TS.search(line)
+    if m:
+        text = m.group(0)
+        try:
+            dt = datetime(
+                int(m.group("year")),
+                _MONTHS[m.group("mon")],
+                int(m.group("day")),
+                *[int(x) for x in m.group("hms").split(":")],
+            )
+            return dt, text
+        except ValueError:
+            return None, text
     m = _ACCESS_TS.search(line)
     if m:
         text = m.group(0)
@@ -73,8 +91,9 @@ def parse_timestamp(line: str) -> tuple[datetime | None, str | None]:
         text = m.group(0)
         try:
             # Dummy/syslog lines omit the year; keep month/day/time comparable within one file.
+            year_m = re.search(r"\b(20\d{2})\b", line)
             dt = datetime(
-                2026,
+                int(year_m.group(1)) if year_m else 2026,
                 _MONTHS[m.group("mon")],
                 int(m.group("day")),
                 *[int(x) for x in m.group("hms").split(":")],
