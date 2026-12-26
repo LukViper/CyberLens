@@ -1,0 +1,6 @@
+{
+  "version": "2026-08-18-closed-set-v2",
+  "source": "Curated offline snapshot for CyberLens MVP (not a full NVD dump)",
+  "product_count": 22,
+  "note": "Analyses must record this version. CVE IDs may only come from cve_store.json."
+}

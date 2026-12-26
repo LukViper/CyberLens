@@ -1,0 +1,15 @@
+Aug 11 13:21 sshd[1245]: Failed password for admin from 192.168.1.10 port 55231
+Aug 11 13:22 sshd[1245]: Accepted password for admin from 192.168.1.10 port 55231 ssh2
+Apache/2.4.49 (Unix) OpenSSL/1.1.1 configured -- resuming normal operations
+OpenSSH_7.6 Ubuntu-4ubuntu0.3, OpenSSL 1.0.2g
+nginx/1.4.0 running on host web01
+sudo: bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/bin/bash
+log4j-2.14.1 JNDI ldap://evil.example.com/a
+cron[8]: (root) CMD (/usr/lib/sysstat/sa1)
+Tomcat/9.0.30 AJP connector enabled
+php-5.4.1 cgi query string
+pkexec[4100]: privilege escalation attempt by alice
+Linux kernel 5.16.10
+redis 6.0.16 running
+GNU Bash 4.3 environment function
+samba smbd 4.6.3 running

@@ -1,0 +1,20 @@
+{"source": "real", "split": "validation", "text": "Apache/2.4.49 (Unix) OpenSSL/1.1.1 configured -- resuming normal operations", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2021-41773", "CVE-2021-42013"]}
+{"source": "real", "split": "validation", "text": "httpd: Apache HTTP Server 2.4.49 path traversal in logs", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2021-41773", "CVE-2021-42013"]}
+{"source": "real", "split": "validation", "text": "Apache/2.4.50 (Linux) configured", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2021-42013"]}
+{"source": "real", "split": "validation", "text": "OpenSSH_7.6 Ubuntu-4ubuntu0.3", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2018-15473"]}
+{"source": "real", "split": "validation", "text": "OpenSSH_7.7 server listening", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2018-15473"]}
+{"source": "real", "split": "validation", "text": "OpenSSL 1.0.1f server banner detected heartbeat", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2014-0160"]}
+{"source": "real", "split": "validation", "text": "nginx/1.4.0 running on host web01", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2013-2028"]}
+{"source": "real", "split": "validation", "text": "nginx/1.18.0 on 192.0.2.10", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2021-23017"]}
+{"source": "real", "split": "validation", "text": "sudo 1.8.31 heap overflow sudoedit", "event_type": "PRIVILEGE_ESCALATION", "relevant_cves": ["CVE-2021-3156"]}
+{"source": "real", "split": "validation", "text": "log4j-2.14.1 JNDI ldap lookup", "event_type": "SERVICE_ERROR", "relevant_cves": ["CVE-2021-44228"]}
+{"source": "real", "split": "validation", "text": "php-5.4.1 cgi query string", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2012-1823"]}
+{"source": "real", "split": "validation", "text": "php-7.2.23 fpm query", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2019-11043"]}
+{"source": "real", "split": "validation", "text": "Tomcat/8.0.32 init script", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2016-1240"]}
+{"source": "real", "split": "validation", "text": "Tomcat/9.0.30 AJP Ghostcat", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2020-1938"]}
+{"source": "real", "split": "validation", "text": "GNU Bash 4.3 environment function", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2014-6271"]}
+{"source": "real", "split": "validation", "text": "samba smbd 4.6.3 running", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2017-7494"]}
+{"source": "real", "split": "validation", "text": "redis 6.0.16 running", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2022-0543"]}
+{"source": "real", "split": "validation", "text": "pkexec 0.105 polkit privilege", "event_type": "PRIVILEGE_ESCALATION", "relevant_cves": ["CVE-2021-4034"]}
+{"source": "real", "split": "validation", "text": "Linux kernel 5.16.10 dirty pipe", "event_type": "PRIVILEGE_ESCALATION", "relevant_cves": ["CVE-2022-0847"]}
+{"source": "real", "split": "validation", "text": "MySQL 5.5.23 server version", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2012-2122"]}

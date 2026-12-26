@@ -1,0 +1,28 @@
+{"source": "real", "split": "validation", "text": "Apache/2.4.49 (Unix) configured -- resuming normal operations", "product_id": "apache_http_server", "version": "2.4.49"}
+{"source": "real", "split": "validation", "text": "httpd: Apache HTTP Server 2.4.49 started", "product_id": "apache_http_server", "version": "2.4.49"}
+{"source": "real", "split": "validation", "text": "Apache/2.4.50 (Linux) configured", "product_id": "apache_http_server", "version": "2.4.50"}
+{"source": "real", "split": "validation", "text": "OpenSSH_7.6 Ubuntu-4ubuntu0.3", "product_id": "openssh", "version": "7.6"}
+{"source": "real", "split": "validation", "text": "sshd[1]: Server listening. OpenSSH_7.6", "product_id": "openssh", "version": "7.6"}
+{"source": "real", "split": "validation", "text": "OpenSSH_7.7 server listening", "product_id": "openssh", "version": "7.7"}
+{"source": "real", "split": "validation", "text": "OpenSSL 1.0.1f server banner detected", "product_id": "openssl", "version": "1.0.1f"}
+{"source": "real", "split": "validation", "text": "OpenSSL 1.0.1 server banner detected", "product_id": "openssl", "version": "1.0.1"}
+{"source": "real", "split": "validation", "text": "nginx/1.4.0 running on host web01", "product_id": "nginx", "version": "1.4.0"}
+{"source": "real", "split": "validation", "text": "nginx/1.18.0 on 192.0.2.10", "product_id": "nginx", "version": "1.18.0"}
+{"source": "real", "split": "validation", "text": "sudo: root : COMMAND=/bin/bash version 1.8.31", "product_id": "sudo", "version": "1.8.31"}
+{"source": "real", "split": "validation", "text": "sudo 1.8.31 heap overflow sudoedit", "product_id": "sudo", "version": "1.8.31"}
+{"source": "real", "split": "validation", "text": "log4j-2.14.1 JNDI lookup", "product_id": "log4j", "version": "2.14.1"}
+{"source": "real", "split": "validation", "text": "log4j2 2.14.1 JNDI lookup", "product_id": "log4j", "version": "2.14.1"}
+{"source": "real", "split": "validation", "text": "php-5.4.1 cgi started", "product_id": "php", "version": "5.4.1"}
+{"source": "real", "split": "validation", "text": "php-7.2.23 fpm query", "product_id": "php", "version": "7.2.23"}
+{"source": "real", "split": "validation", "text": "Tomcat/8.0.32 started", "product_id": "tomcat", "version": "8.0.32"}
+{"source": "real", "split": "validation", "text": "Tomcat/9.0.30 AJP connector enabled", "product_id": "tomcat", "version": "9.0.30"}
+{"source": "real", "split": "validation", "text": "GNU Bash 4.3 environment function", "product_id": "bash", "version": "4.3"}
+{"source": "real", "split": "validation", "text": "samba smbd 4.6.3 running", "product_id": "samba", "version": "4.6.3"}
+{"source": "real", "split": "validation", "text": "redis 6.0.16 running", "product_id": "redis", "version": "6.0.16"}
+{"source": "real", "split": "validation", "text": "pkexec 0.105 polkit privilege", "product_id": "polkit", "version": "0.105"}
+{"source": "real", "split": "validation", "text": "libssh 0.8.3 server banner", "product_id": "libssh", "version": "0.8.3"}
+{"source": "real", "split": "validation", "text": "WordPress 5.0.0 running", "product_id": "wordpress", "version": "5.0.0"}
+{"source": "real", "split": "validation", "text": "Linux kernel 5.16.10", "product_id": "linux_kernel", "version": "5.16.10"}
+{"source": "real", "split": "validation", "text": "cron[8]: (root) CMD (/usr/lib/sysstat/sa1)", "product_id": null, "version": null}
+{"source": "real", "split": "validation", "text": "rsyslogd: [origin] rsyslogd is online", "product_id": null, "version": null}
+{"source": "real", "split": "validation", "text": "DHCPREQUEST on eth0 to 192.168.1.1", "product_id": null, "version": null}

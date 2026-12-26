@@ -1,0 +1,103 @@
+{"text": "Apache/2.4.49 (Unix) configured -- resuming normal operations", "product_id": "apache_http_server", "version": "2.4.49", "split": "train"}
+{"text": "httpd: Apache HTTP Server 2.4.49 started", "product_id": "apache_http_server", "version": "2.4.49", "split": "train"}
+{"text": "OpenSSH_7.6 Ubuntu-4ubuntu0.3", "product_id": "openssh", "version": "7.6", "split": "train"}
+{"text": "sshd[1]: Server listening. OpenSSH_7.6", "product_id": "openssh", "version": "7.6", "split": "test"}
+{"text": "OpenSSL 1.0.1f server banner detected", "product_id": "openssl", "version": "1.0.1f", "split": "dev"}
+{"text": "nginx/1.4.0 running on host web01", "product_id": "nginx", "version": "1.4.0", "split": "train"}
+{"text": "sudo: root : COMMAND=/bin/bash version 1.8.31", "product_id": "sudo", "version": "1.8.31", "split": "train"}
+{"text": "log4j-2.14.1 JNDI lookup", "product_id": "log4j", "version": "2.14.1", "split": "train"}
+{"text": "php-5.4.1 cgi started", "product_id": "php", "version": "5.4.1", "split": "test"}
+{"text": "Tomcat/8.0.32 started", "product_id": "tomcat", "version": "8.0.32", "split": "test"}
+{"text": "cron[8]: (root) CMD (/usr/lib/sysstat/sa1)", "product_id": null, "version": null, "split": "train"}
+{"text": "rsyslogd: start", "product_id": null, "version": null, "split": "train"}
+{"text": "GNU Bash 4.3 --version", "product_id": "bash", "version": "4.3", "split": "train"}
+{"text": "samba smbd 4.6.3 running", "product_id": "samba", "version": "4.6.3", "split": "train"}
+{"text": "redis 6.0.16 running", "product_id": "redis", "version": "6.0.16", "split": "train"}
+{"text": "pkexec 0.105 from polkit", "product_id": "polkit", "version": "0.105", "split": "dev"}
+{"text": "libssh 0.8.3 server", "product_id": "libssh", "version": "0.8.3", "split": "train"}
+{"text": "WordPress 5.0.0 running", "product_id": "wordpress", "version": "5.0.0", "split": "test"}
+{"text": "vsftpd 2.3.2 running", "product_id": "vsftpd", "version": "2.3.2", "split": "train"}
+{"text": "named BIND 9.10.4", "product_id": "bind", "version": "9.10.4", "split": "test"}
+{"text": "Python 3.8.6 running", "product_id": "python", "version": "3.8.6", "split": "train"}
+{"text": "Linux kernel 5.16.10", "product_id": "linux_kernel", "version": "5.16.10", "split": "train"}
+{"text": "MySQL 5.5.23 server version", "product_id": "mysql", "version": "5.5.23", "split": "train"}
+{"text": "curl 7.68.0 banner", "product_id": "curl", "version": "7.68.0", "split": "dev"}
+{"text": "Apache/2.4.50 configured", "product_id": "apache_http_server", "version": "2.4.50", "split": "train"}
+{"text": "nginx/1.18.0 running", "product_id": "nginx", "version": "1.18.0", "split": "train"}
+{"text": "OpenSSH_7.7", "product_id": "openssh", "version": "7.7", "split": "train"}
+{"text": "Tomcat/9.0.30 Ghostcat", "product_id": "tomcat", "version": "9.0.30", "split": "train"}
+{"text": "php-7.2.23 fpm", "product_id": "php", "version": "7.2.23", "split": "train"}
+{"text": "log4j2-2.14.1", "product_id": "log4j", "version": "2.14.1", "split": "test"}
+{"text": "OpenSSL 1.0.1 heartbeat", "product_id": "openssl", "version": "1.0.1", "split": "dev"}
+{"text": "postgresql 13 listening", "product_id": "postgresql", "version": null, "split": "train"}
+{"text": "openjdk running", "product_id": "openjdk", "version": null, "split": "dev"}
+{"text": "anacron: Job cron.daily terminated", "product_id": null, "version": null, "split": "train"}
+{"text": "irqbalance: Balancing CPU 0", "product_id": null, "version": null, "split": "train"}
+{"text": "dhclient: DHCPACK from 10.0.0.1", "product_id": null, "version": null, "split": "train"}
+{"text": "Apache 2.4.49 banner on host web0", "product_id": "apache_http_server", "version": "2.4.49", "split": "dev"}
+{"text": "httpd 2.4.49 banner on host web1", "product_id": "apache_http_server", "version": "2.4.49", "split": "train"}
+{"text": "Apache HTTP Server 2.4.49 banner on host web2", "product_id": "apache_http_server", "version": "2.4.49", "split": "test"}
+{"text": "Apache 2.4.50 banner on host web3", "product_id": "apache_http_server", "version": "2.4.50", "split": "train"}
+{"text": "httpd 2.4.50 banner on host web4", "product_id": "apache_http_server", "version": "2.4.50", "split": "train"}
+{"text": "Apache HTTP Server 2.4.50 banner on host web5", "product_id": "apache_http_server", "version": "2.4.50", "split": "train"}
+{"text": "OpenSSH 7.6 banner on host web6", "product_id": "openssh", "version": "7.6", "split": "dev"}
+{"text": "sshd 7.6 banner on host web7", "product_id": "openssh", "version": "7.6", "split": "test"}
+{"text": "OpenSSH 7.7 banner on host web8", "product_id": "openssh", "version": "7.7", "split": "dev"}
+{"text": "sshd 7.7 banner on host web0", "product_id": "openssh", "version": "7.7", "split": "train"}
+{"text": "OpenSSH 9.2 banner on host web1", "product_id": "openssh", "version": "9.2", "split": "train"}
+{"text": "sshd 9.2 banner on host web2", "product_id": "openssh", "version": "9.2", "split": "train"}
+{"text": "OpenSSL 1.0.1f banner on host web3", "product_id": "openssl", "version": "1.0.1f", "split": "test"}
+{"text": "OpenSSL 1.0.1 banner on host web4", "product_id": "openssl", "version": "1.0.1", "split": "train"}
+{"text": "nginx 1.4.0 banner on host web5", "product_id": "nginx", "version": "1.4.0", "split": "train"}
+{"text": "nginx 1.18.0 banner on host web6", "product_id": "nginx", "version": "1.18.0", "split": "train"}
+{"text": "sudo 1.8.31 banner on host web7", "product_id": "sudo", "version": "1.8.31", "split": "dev"}
+{"text": "sudo 1.9.5 banner on host web8", "product_id": "sudo", "version": "1.9.5", "split": "dev"}
+{"text": "log4j 2.14.1 banner on host web0", "product_id": "log4j", "version": "2.14.1", "split": "test"}
+{"text": "log4j2 2.14.1 banner on host web1", "product_id": "log4j", "version": "2.14.1", "split": "train"}
+{"text": "php 5.4.1 banner on host web2", "product_id": "php", "version": "5.4.1", "split": "test"}
+{"text": "php-fpm 5.4.1 banner on host web3", "product_id": "php", "version": "5.4.1", "split": "train"}
+{"text": "php 7.2.23 banner on host web4", "product_id": "php", "version": "7.2.23", "split": "test"}
+{"text": "php-fpm 7.2.23 banner on host web5", "product_id": "php", "version": "7.2.23", "split": "train"}
+{"text": "Tomcat 8.0.32 banner on host web6", "product_id": "tomcat", "version": "8.0.32", "split": "train"}
+{"text": "Tomcat 9.0.30 banner on host web7", "product_id": "tomcat", "version": "9.0.30", "split": "train"}
+{"text": "Bash 4.3 banner on host web8", "product_id": "bash", "version": "4.3", "split": "train"}
+{"text": "GNU Bash 4.3 banner on host web0", "product_id": "bash", "version": "4.3", "split": "dev"}
+{"text": "Bash 4.2 banner on host web1", "product_id": "bash", "version": "4.2", "split": "train"}
+{"text": "GNU Bash 4.2 banner on host web2", "product_id": "bash", "version": "4.2", "split": "train"}
+{"text": "samba 4.6.3 banner on host web3", "product_id": "samba", "version": "4.6.3", "split": "train"}
+{"text": "smbd 4.6.3 banner on host web4", "product_id": "samba", "version": "4.6.3", "split": "train"}
+{"text": "redis 6.0.16 banner on host web5", "product_id": "redis", "version": "6.0.16", "split": "dev"}
+{"text": "polkit 0.105 banner on host web6", "product_id": "polkit", "version": "0.105", "split": "dev"}
+{"text": "pkexec 0.105 banner on host web7", "product_id": "polkit", "version": "0.105", "split": "test"}
+{"text": "libssh 0.8.3 banner on host web8", "product_id": "libssh", "version": "0.8.3", "split": "train"}
+{"text": "WordPress 5.0.0 banner on host web0", "product_id": "wordpress", "version": "5.0.0", "split": "train"}
+{"text": "WordPress 4.9.8 banner on host web1", "product_id": "wordpress", "version": "4.9.8", "split": "train"}
+{"text": "vsftpd 2.3.2 banner on host web2", "product_id": "vsftpd", "version": "2.3.2", "split": "train"}
+{"text": "BIND 9.10.4 banner on host web3", "product_id": "bind", "version": "9.10.4", "split": "train"}
+{"text": "named 9.10.4 banner on host web4", "product_id": "bind", "version": "9.10.4", "split": "dev"}
+{"text": "Python 3.8.6 banner on host web5", "product_id": "python", "version": "3.8.6", "split": "test"}
+{"text": "Python 3.9.1 banner on host web6", "product_id": "python", "version": "3.9.1", "split": "train"}
+{"text": "Linux kernel 5.16.10 banner on host web7", "product_id": "linux_kernel", "version": "5.16.10", "split": "train"}
+{"text": "Linux kernel 4.8.2 banner on host web8", "product_id": "linux_kernel", "version": "4.8.2", "split": "train"}
+{"text": "MySQL 5.5.23 banner on host web0", "product_id": "mysql", "version": "5.5.23", "split": "dev"}
+{"text": "mysqld 5.5.23 banner on host web1", "product_id": "mysql", "version": "5.5.23", "split": "train"}
+{"text": "cron[1245]: (admin) CMD (/usr/lib/sysstat/sa0)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[221]: (root) CMD (/usr/lib/sysstat/sa1)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[88]: (alice) CMD (/usr/lib/sysstat/sa2)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[99]: (bob) CMD (/usr/lib/sysstat/sa3)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[12]: (ubuntu) CMD (/usr/lib/sysstat/sa4)", "product_id": null, "version": null, "split": "dev"}
+{"text": "cron[441]: (deploy) CMD (/usr/lib/sysstat/sa5)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[1024]: (guest) CMD (/usr/lib/sysstat/sa6)", "product_id": null, "version": null, "split": "dev"}
+{"text": "cron[77]: (www-data) CMD (/usr/lib/sysstat/sa7)", "product_id": null, "version": null, "split": "dev"}
+{"text": "cron[3001]: (jdoe) CMD (/usr/lib/sysstat/sa8)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[9]: (operator) CMD (/usr/lib/sysstat/sa9)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[1245]: (admin) CMD (/usr/lib/sysstat/sa10)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[221]: (root) CMD (/usr/lib/sysstat/sa11)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[88]: (alice) CMD (/usr/lib/sysstat/sa12)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[99]: (bob) CMD (/usr/lib/sysstat/sa13)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[12]: (ubuntu) CMD (/usr/lib/sysstat/sa14)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[441]: (deploy) CMD (/usr/lib/sysstat/sa15)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[1024]: (guest) CMD (/usr/lib/sysstat/sa16)", "product_id": null, "version": null, "split": "test"}
+{"text": "cron[77]: (www-data) CMD (/usr/lib/sysstat/sa17)", "product_id": null, "version": null, "split": "dev"}
+{"text": "cron[3001]: (jdoe) CMD (/usr/lib/sysstat/sa18)", "product_id": null, "version": null, "split": "train"}
+{"text": "cron[9]: (operator) CMD (/usr/lib/sysstat/sa19)", "product_id": null, "version": null, "split": "train"}

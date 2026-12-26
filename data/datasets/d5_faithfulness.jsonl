@@ -1,0 +1,40 @@
+{"text": "Apache/2.4.49 (Unix) OpenSSL/1.1.1 configured -- resuming normal operations", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2021-41773", "CVE-2021-42013"], "split": "train"}
+{"text": "httpd: Apache HTTP Server 2.4.49 path traversal in logs", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2021-41773", "CVE-2021-42013"], "split": "test"}
+{"text": "Apache/2.4.50 (Unix) configured -- resuming normal operations", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2021-42013"], "split": "train"}
+{"text": "OpenSSH_7.6 Ubuntu-4ubuntu0.3, OpenSSL 1.0.2g", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2018-15473"], "split": "train"}
+{"text": "sshd[1]: Server listening. OpenSSH_7.6", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2018-15473"], "split": "test"}
+{"text": "OpenSSH_7.7 server listening", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2018-15473"], "split": "train"}
+{"text": "OpenSSL 1.0.1f server banner detected heartbeat", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2014-0160"], "split": "train"}
+{"text": "OpenSSL 1.0.1 server banner detected", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2014-0160"], "split": "train"}
+{"text": "nginx/1.4.0 running on host web01", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2013-2028"], "split": "train"}
+{"text": "nginx/1.18.0 running on host web02", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2021-23017"], "split": "train"}
+{"text": "sudo 1.8.31 heap overflow sudoedit", "event_type": "PRIVILEGE_ESCALATION", "relevant_cves": ["CVE-2021-3156"], "split": "train"}
+{"text": "sudo: bob : COMMAND=/bin/bash version 1.8.31", "event_type": "PRIVILEGE_ESCALATION", "relevant_cves": ["CVE-2021-3156"], "split": "train"}
+{"text": "log4j-2.14.1 JNDI ldap lookup", "event_type": "SERVICE_ERROR", "relevant_cves": ["CVE-2021-44228"], "split": "test"}
+{"text": "log4j2 2.14.1 detected", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2021-44228"], "split": "test"}
+{"text": "php-5.4.1 cgi query string", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2012-1823"], "split": "train"}
+{"text": "php-7.2.23 cgi query string", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2019-11043"], "split": "train"}
+{"text": "Tomcat/8.0.32 init script", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2016-1240"], "split": "dev"}
+{"text": "Tomcat/9.0.30 AJP Ghostcat", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2020-1938"], "split": "dev"}
+{"text": "GNU Bash 4.3 environment function", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2014-6271"], "split": "test"}
+{"text": "bash 4.2 shellshock", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2014-6271"], "split": "train"}
+{"text": "samba smbd 4.6.3 running", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2017-7494"], "split": "train"}
+{"text": "samba 4.6.3 is running", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2017-7494"], "split": "train"}
+{"text": "redis 6.0.16 Lua sandbox", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2022-0543"], "split": "train"}
+{"text": "redis-server 6.0.16 running", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2022-0543"], "split": "train"}
+{"text": "pkexec 0.105 polkit privilege", "event_type": "PRIVILEGE_ESCALATION", "relevant_cves": ["CVE-2021-4034"], "split": "train"}
+{"text": "polkit 0.105 pkexec", "event_type": "PRIVILEGE_ESCALATION", "relevant_cves": ["CVE-2021-4034"], "split": "dev"}
+{"text": "Linux kernel 5.16.10 dirty pipe", "event_type": "PRIVILEGE_ESCALATION", "relevant_cves": ["CVE-2022-0847"], "split": "dev"}
+{"text": "Linux kernel 4.8.2 dirty cow", "event_type": "PRIVILEGE_ESCALATION", "relevant_cves": ["CVE-2016-5195"], "split": "train"}
+{"text": "MySQL 5.5.23 server version", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2012-2122"], "split": "train"}
+{"text": "mysqld 5.5.23 running", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2012-2122"], "split": "train"}
+{"text": "BIND 9.10.4 named banner", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2016-2776"], "split": "dev"}
+{"text": "named BIND 9.10.4", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2016-2776"], "split": "test"}
+{"text": "libssh 0.8.3 server banner", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2018-10933"], "split": "dev"}
+{"text": "libssh 0.7.5 authentication", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2018-10933"], "split": "train"}
+{"text": "WordPress 5.0.0 running", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2019-8942"], "split": "test"}
+{"text": "WordPress 4.9.8 running", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2019-8942"], "split": "train"}
+{"text": "Python 3.8.6 running", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2021-3177"], "split": "train"}
+{"text": "Python 3.9.1 ctypes", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2021-3177"], "split": "train"}
+{"text": "vsftpd 2.3.2 running", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2011-0762"], "split": "train"}
+{"text": "vsftpd 2.2.2 running", "event_type": "SOFTWARE_BANNER", "relevant_cves": ["CVE-2011-0762"], "split": "dev"}

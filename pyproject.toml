@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyberlens"
+version = "0.1.0"
+description = "Offline-first NLP pipeline for security log understanding"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+ml = ["sklearn-crfsuite>=0.3.6", "joblib>=1.3", "scikit-learn>=1.3"]
+web = ["flask>=3.0"]
+
+[project.scripts]
+cyberlens = "cyberlens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,43 @@
+{"source": "real", "split": "validation", "text": "Aug 11 13:21 sshd[1245]: Failed password for admin from 192.168.1.10 port 55231", "event_type": "AUTHENTICATION_FAILURE"}
+{"source": "real", "split": "validation", "text": "Feb  3 09:14:02 host sshd[8821]: Failed password for invalid user scanner from 203.0.113.44 port 42111 ssh2", "event_type": "AUTHENTICATION_FAILURE"}
+{"source": "real", "split": "validation", "text": "pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.0.8 user=root", "event_type": "AUTHENTICATION_FAILURE"}
+{"source": "real", "split": "validation", "text": "An account failed to log on. Account Name: guest Source Network Address: 10.1.1.8", "event_type": "AUTHENTICATION_FAILURE"}
+{"source": "real", "split": "validation", "text": "firewall: invalid credentials from 172.16.0.4", "event_type": "AUTHENTICATION_FAILURE"}
+{"source": "real", "split": "validation", "text": "Failed login for invalid user test from 192.168.0.22 port 22 ssh2", "event_type": "AUTHENTICATION_FAILURE"}
+{"source": "real", "split": "validation", "text": "sshd[221]: authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.0.8 user=root", "event_type": "AUTHENTICATION_FAILURE"}
+{"source": "real", "split": "validation", "text": "Login failed: password rejected for deploy from 198.51.100.7 port 2222", "event_type": "AUTHENTICATION_FAILURE"}
+{"source": "real", "split": "validation", "text": "Aug 11 13:22 sshd[1245]: Accepted password for admin from 192.168.1.10 port 55231 ssh2", "event_type": "AUTHENTICATION_SUCCESS"}
+{"source": "real", "split": "validation", "text": "session opened for user ubuntu by (uid=0)", "event_type": "AUTHENTICATION_SUCCESS"}
+{"source": "real", "split": "validation", "text": "Successful login for user alice from 10.0.0.5", "event_type": "AUTHENTICATION_SUCCESS"}
+{"source": "real", "split": "validation", "text": "sshd[88]: Accepted publickey for deploy from 10.2.2.2 port 44112 ssh2", "event_type": "AUTHENTICATION_SUCCESS"}
+{"source": "real", "split": "validation", "text": "logon success Account Name: jdoe", "event_type": "AUTHENTICATION_SUCCESS"}
+{"source": "real", "split": "validation", "text": "authentication succeeded for operator from 192.0.2.15 port 22", "event_type": "AUTHENTICATION_SUCCESS"}
+{"source": "real", "split": "validation", "text": "sudo: root : TTY=pts/0 ; PWD=/home ; USER=root ; COMMAND=/bin/bash", "event_type": "PRIVILEGE_ESCALATION"}
+{"source": "real", "split": "validation", "text": "sudo: pam_unix(sudo:session): session opened for user root", "event_type": "PRIVILEGE_ESCALATION"}
+{"source": "real", "split": "validation", "text": "Possible privilege escalation via setuid binary /usr/bin/sudo", "event_type": "PRIVILEGE_ESCALATION"}
+{"source": "real", "split": "validation", "text": "pkexec[4100]: privilege escalation attempt by alice", "event_type": "PRIVILEGE_ESCALATION"}
+{"source": "real", "split": "validation", "text": "user bob attempted sudo without a password", "event_type": "PRIVILEGE_ESCALATION"}
+{"source": "real", "split": "validation", "text": "sudo: bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/bin/id", "event_type": "PRIVILEGE_ESCALATION"}
+{"source": "real", "split": "validation", "text": "systemd[1]: Started Session 12 of user www-data", "event_type": "PROCESS_CREATION"}
+{"source": "real", "split": "validation", "text": "audit: process created pid=441 cmd=/usr/sbin/sshd", "event_type": "PROCESS_CREATION"}
+{"source": "real", "split": "validation", "text": "execve(/bin/bash) spawned by uid=0", "event_type": "PROCESS_CREATION"}
+{"source": "real", "split": "validation", "text": "new process pid=882 cmd=/usr/sbin/nginx user=www-data", "event_type": "PROCESS_CREATION"}
+{"source": "real", "split": "validation", "text": "sshd[99]: Connection from 203.0.113.10 port 54012 on 192.168.1.20 port 22", "event_type": "NETWORK_CONNECTION"}
+{"source": "real", "split": "validation", "text": "kernel: firewall ACCEPT IN=eth0 SRC=10.0.0.9 DST=10.0.0.2 DST PORT 443", "event_type": "NETWORK_CONNECTION"}
+{"source": "real", "split": "validation", "text": "nginx: accepted connection from 198.51.100.7", "event_type": "NETWORK_CONNECTION"}
+{"source": "real", "split": "validation", "text": "connect to 192.0.2.15 port 3306 mysql", "event_type": "NETWORK_CONNECTION"}
+{"source": "real", "split": "validation", "text": "incoming connection from 10.8.0.3 port 8443", "event_type": "NETWORK_CONNECTION"}
+{"source": "real", "split": "validation", "text": "httpd[12]: AH00016: Configuration error: couldn't start", "event_type": "SERVICE_ERROR"}
+{"source": "real", "split": "validation", "text": "kernel: BUG: unable to handle kernel NULL pointer dereference", "event_type": "SERVICE_ERROR"}
+{"source": "real", "split": "validation", "text": "mysqld: fatal error: table crash", "event_type": "SERVICE_ERROR"}
+{"source": "real", "split": "validation", "text": "php-fpm: segfault at 0 ip 00007f", "event_type": "SERVICE_ERROR"}
+{"source": "real", "split": "validation", "text": "Apache/2.4.49 (Unix) OpenSSL/1.1.1 configured -- resuming normal operations", "event_type": "SOFTWARE_BANNER"}
+{"source": "real", "split": "validation", "text": "sshd[1]: Server listening on 0.0.0.0 port 22. OpenSSH_7.6", "event_type": "SOFTWARE_BANNER"}
+{"source": "real", "split": "validation", "text": "nginx/1.4.0 running on host web01", "event_type": "SOFTWARE_BANNER"}
+{"source": "real", "split": "validation", "text": "OpenSSL 1.0.1f server banner detected", "event_type": "SOFTWARE_BANNER"}
+{"source": "real", "split": "validation", "text": "httpd: Apache HTTP Server 2.4.49 started", "event_type": "SOFTWARE_BANNER"}
+{"source": "real", "split": "validation", "text": "log4j-2.14.1 JNDI ldap://evil.example.com/a", "event_type": "SOFTWARE_BANNER"}
+{"source": "real", "split": "validation", "text": "cron[8]: (root) CMD (/usr/lib/sysstat/sa1)", "event_type": "UNRESOLVED"}
+{"source": "real", "split": "validation", "text": "rsyslogd: [origin] rsyslogd is online", "event_type": "UNRESOLVED"}
+{"source": "real", "split": "validation", "text": "DHCPREQUEST on eth0 to 192.168.1.1", "event_type": "UNRESOLVED"}
+{"source": "real", "split": "validation", "text": "dbus[1]: [system] Reloaded /etc/dbus-1/system.d", "event_type": "UNRESOLVED"}

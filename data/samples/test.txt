@@ -1,0 +1,69 @@
+# SYNTHETIC FEDORA SYSLOG TEST FIXTURE
+# Purpose: test log parsing, asset/version extraction, CVE correlation, and alerting.
+# Host: fedora-lab-01 | OS: Fedora Linux 39 (synthetic) | Time window: 2026-12-25
+# All events and IPs are fabricated. TEST-NET addresses are used.
+# IMPORTANT: Package versions below are deliberately old test indicators.
+# A version match is NOT proof of exploitability: Fedora may backport security fixes.
+# Validate package NEVRAs and Fedora security advisories before asserting a finding.
+
+Dec 25 08:00:01 fedora-lab-01 systemd[1]: Starting system logging service...
+Dec 25 08:00:02 fedora-lab-01 kernel: Linux version 6.5.6-300.fc39.x86_64 (mock-kernel-build)
+Dec 25 08:00:03 fedora-lab-01 systemd[1]: Started System Logging Service.
+Dec 25 08:00:04 fedora-lab-01 systemd[1]: Started OpenSSH server daemon.
+Dec 25 08:00:05 fedora-lab-01 sshd[1012]: Server listening on 0.0.0.0 port 22.
+Dec 25 08:00:06 fedora-lab-01 systemd[1]: Started The Apache HTTP Server.
+Dec 25 08:00:07 fedora-lab-01 httpd[1044]: Server configured, listening on: port 80
+Dec 25 08:00:08 fedora-lab-01 audit[1]: SERVICE_START pid=1 uid=0 auid=unset msg='unit=httpd comm="systemd" exe="/usr/lib/systemd/systemd"'
+Dec 25 08:00:10 fedora-lab-01 vuln-fixture[1100]: INVENTORY os="Fedora Linux 39" kernel="6.5.6-300.fc39.x86_64"
+Dec 25 08:00:11 fedora-lab-01 vuln-fixture[1100]: PACKAGE name="httpd" version="2.4.49" release="1.fc39" arch="x86_64" source="synthetic_inventory"
+Dec 25 08:00:12 fedora-lab-01 vuln-fixture[1100]: PACKAGE name="sudo" version="1.8.31" release="1.fc39" arch="x86_64" source="synthetic_inventory"
+Dec 25 08:00:13 fedora-lab-01 vuln-fixture[1100]: PACKAGE name="polkit" version="0.115" release="1.fc39" arch="x86_64" source="synthetic_inventory"
+Dec 25 08:00:14 fedora-lab-01 vuln-fixture[1100]: PACKAGE name="openssh" version="8.2p1" release="1.fc39" arch="x86_64" source="synthetic_inventory"
+Dec 25 08:00:15 fedora-lab-01 vuln-fixture[1100]: PACKAGE name="log4j" version="2.14.1" release="1.fc39" arch="noarch" source="synthetic_inventory"
+Dec 25 08:00:16 fedora-lab-01 vuln-fixture[1100]: PACKAGE name="openssl" version="1.1.1k" release="1.fc39" arch="x86_64" source="synthetic_inventory"
+
+# --- CVE-relevant activity (simulated; no exploit is executed) ---
+Dec 25 08:12:44 fedora-lab-01 httpd[1044]: [error] [client 192.0.2.44:50122] File does not exist: /var/www/html/cgi-bin/
+Dec 25 08:12:45 fedora-lab-01 httpd[1044]: [error] [client 192.0.2.44:50122] suspicious request path contains encoded traversal sequence; request_id=REQ-0001
+Dec 25 08:12:46 fedora-lab-01 httpd[1044]: [warn] [client 192.0.2.44:50122] repeated malformed URI requests; count=17 window=60s
+Dec 25 08:14:02 fedora-lab-01 sudo[1188]: analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/id
+Dec 25 08:14:03 fedora-lab-01 sudo[1188]: pam_unix(sudo:session): session opened for user root(uid=0) by analyst(uid=1000)
+Dec 25 08:14:05 fedora-lab-01 audit[1188]: USER_CMD pid=1188 uid=1000 auid=1000 ses=4 subj=unconfined_u:unconfined_r:unconfined_t msg='cmd="/usr/bin/id"'
+Dec 25 08:19:21 fedora-lab-01 polkitd[702]: Registered Authentication Agent for unix-process:1220:44120 (system bus name :1.88 [/usr/bin/pkexec])
+Dec 25 08:19:22 fedora-lab-01 polkitd[702]: AUTHENTICATION_AGENT_REGISTER pid=1220 uid=1000 session=4
+Dec 25 08:21:10 fedora-lab-01 sshd[1241]: Failed password for invalid user admin from 198.51.100.23 port 41322 ssh2
+Dec 25 08:21:13 fedora-lab-01 sshd[1241]: Failed password for root from 198.51.100.23 port 41324 ssh2
+Dec 25 08:21:18 fedora-lab-01 sshd[1241]: error: maximum authentication attempts exceeded for root from 198.51.100.23 port 41324 ssh2 [preauth]
+Dec 25 08:22:01 fedora-lab-01 sshd[1250]: Accepted publickey for analyst from 203.0.113.17 port 52210 ssh2: ED25519 SHA256:TESTFINGERPRINT
+Dec 25 08:22:02 fedora-lab-01 sshd[1250]: pam_unix(sshd:session): session opened for user analyst(uid=1000) by (uid=0)
+
+# --- Additional Fedora-style system and audit events ---
+Dec 25 08:30:00 fedora-lab-01 dnf[1300]: Installed: test-package-1.0-1.fc39.x86_64
+Dec 25 08:31:14 fedora-lab-01 kernel: audit: type=1100 audit(1766641874.100:812): pid=1311 uid=1000 auid=1000 msg='op=PAM:authentication grantors=pam_unix acct="analyst" exe="/usr/bin/su" hostname=? addr=? terminal=pts/0 res=success'
+Dec 25 08:34:52 fedora-lab-01 audit[1330]: AVC avc: denied { write } for pid=1330 comm="httpd" name="shadow" dev="dm-0" ino=12345 scontext=system_u:system_r:httpd_t:s0 tcontext=system_u:object_r:shadow_t:s0 tclass=file permissive=0
+Dec 25 08:36:07 fedora-lab-01 firewalld[700]: WARNING: IN_TEST_FIXTURE simulated repeated connection attempts from 192.0.2.44 to tcp/80
+Dec 25 08:40:00 fedora-lab-01 systemd[1]: Starting Daily package metadata refresh...
+Dec 25 08:40:02 fedora-lab-01 dnf[1400]: Metadata cache refreshed.
+Dec 25 08:45:33 fedora-lab-01 kernel: nf_conntrack: table full, dropping packet
+Dec 25 08:45:34 fedora-lab-01 kernel: nf_conntrack: table full, dropping packet
+Dec 25 08:49:59 fedora-lab-01 systemd[1]: Started Session 9 of User analyst.
+Dec 25 08:50:10 fedora-lab-01 sshd[1450]: Connection closed by authenticating user analyst 203.0.113.88 port 60112 [preauth]
+Dec 25 08:55:00 fedora-lab-01 rsyslogd[680]: [origin software="rsyslogd" swVersion="8.2310.0"] rsyslogd was HUPed
+
+# --- Correlation hints for the test harness (not real detections) ---
+# httpd 2.4.49: CVE-2021-41773; CVE-2021-42013 (path traversal / RCE conditions)
+# sudo 1.8.31: CVE-2021-3156 (Baron Samedit; vulnerable version family)
+# polkit 0.115: CVE-2021-4034 (PwnKit; vulnerable version family)
+# openssh 8.2p1: CVE-2023-38408 applies to affected agent-forwarding configurations
+# log4j 2.14.1: CVE-2021-44228 (Log4Shell; applicability depends on component/configuration)
+# openssl 1.1.1k: check CVEs against exact build and distro backports; no single CVE is implied here.
+#
+# Expected parser output:
+# - 6 package inventory records
+# - 5 high-priority CVE correlation candidates (httpd, sudo, polkit, openssh, log4j)
+# - SSH brute-force-like pattern from 198.51.100.23
+# - suspicious HTTP traversal-like request pattern from 192.0.2.44
+# - SELinux AVC denial involving httpd
+# - kernel conntrack saturation messages
+#
+# All IP addresses are RFC 5737 documentation ranges; this is safe synthetic data.
