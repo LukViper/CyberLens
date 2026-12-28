@@ -43,6 +43,18 @@ ait/*/data/
 ait/results/
 ait/run.log
 ait/commit.txt
+.eval-frozen/
+ait/wardbeck-v20/download/
+ait/compare/.venv-aminer/
+ait/compare/.venv-aminer314/
+ait/compare/logdata-anomaly-miner/
+ait/compare/aminer-runtime/
+ait/compare/splits/
+ait/compare/cyberlens/
+ait/compare/aminer/access/
+ait/compare/aminer/audit/
+ait/compare/__pycache__/
+ait/compare/configs/
 
 # Unused IDS feature dumps (not NLP text)
 Processed_datasets/

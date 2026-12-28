@@ -1,0 +1,78 @@
+[
+  {
+    "source": "access",
+    "AnalysisComponentType": "NewMatchPathValueDetector",
+    "AnalysisComponentName": "NewMatchPathValueDetector_Stable_id5",
+    "Message": "New value(s) detected",
+    "TrainingMode": false,
+    "RawLogData": [
+      "10.132.56.81 - - [23/Jan/2022:12:11:15 +0000] \"POST /sdk HTTP/1.1\" 404 360 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\""
+    ],
+    "Timestamps": [
+      1642939875
+    ],
+    "LogLinesCount": 1,
+    "LogResource": "file:///home/luk_viper/CyberLens/ait/compare/splits/access.test.log"
+  },
+  {
+    "source": "access",
+    "AnalysisComponentType": "CharsetDetector",
+    "AnalysisComponentName": "CharsetDetector_Stable_id6",
+    "Message": "New character(s) detected",
+    "TrainingMode": false,
+    "RawLogData": [
+      "10.132.56.81 - - [23/Jan/2022:12:11:15 +0000] \"POST /sdk HTTP/1.1\" 404 360 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\""
+    ],
+    "Timestamps": [
+      1642939875
+    ],
+    "LogLinesCount": 1,
+    "LogResource": "file:///home/luk_viper/CyberLens/ait/compare/splits/access.test.log"
+  },
+  {
+    "source": "audit",
+    "AnalysisComponentType": "NewMatchPathValueDetector",
+    "AnalysisComponentName": "NewMatchPathValueDetector_Stable_id0",
+    "Message": "New value(s) detected",
+    "TrainingMode": false,
+    "RawLogData": [
+      "type=USER_ACCT msg=audit(1642942501.087:2977): pid=28708 uid=33 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct=\"blord\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+    ],
+    "Timestamps": [
+      1642942501.09
+    ],
+    "LogLinesCount": 1,
+    "LogResource": "file:///home/luk_viper/CyberLens/ait/compare/splits/audit.test.log"
+  },
+  {
+    "source": "audit",
+    "AnalysisComponentType": "NewMatchPathValueDetector",
+    "AnalysisComponentName": "NewMatchPathValueDetector_Stable_id1",
+    "Message": "New value(s) detected",
+    "TrainingMode": false,
+    "RawLogData": [
+      "type=USER_ACCT msg=audit(1642942501.087:2977): pid=28708 uid=33 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct=\"blord\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+    ],
+    "Timestamps": [
+      1642942501.09
+    ],
+    "LogLinesCount": 1,
+    "LogResource": "file:///home/luk_viper/CyberLens/ait/compare/splits/audit.test.log"
+  },
+  {
+    "source": "audit",
+    "AnalysisComponentType": "EventFrequencyDetector",
+    "AnalysisComponentName": "EventFrequencyDetector_EventFrequency_id0",
+    "Message": "Frequency anomaly detected",
+    "TrainingMode": false,
+    "RawLogData": [
+      "type=USER_START msg=audit(1642942519.279:2992): pid=28734 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open acct=\"root\" exe=\"/usr/bin/sudo\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+    ],
+    "Timestamps": [
+      1642942519.28
+    ],
+    "LogLinesCount": 1,
+    "LogResource": "file:///home/luk_viper/CyberLens/ait/compare/splits/audit.test.log",
+    "note": "EventFrequencyDetector can emit a line after later lines. LogLinesCount is not the file line number."
+  }
+]

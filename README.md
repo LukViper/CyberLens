@@ -44,14 +44,42 @@ Open http://127.0.0.1:8080 — paste log lines and view highlighted entities, li
 bash run_ait.sh wardbeck
 ```
 
-Frozen scores from tag `ait-frozen-eval` (`66bdfbc`):
+These earlier scores are provisional. That run also read Apache error logs, and it scored every host:
 
 | Dataset | Precision | Line recall | Attack period recall | False alerts / 1,000 benign lines |
 |---|---|---|---|---|
 | russellmitchell (development) | 0.994 | 0.9997 | 0.786 | 0.411 |
 | wardbeck (holdout, rules unchanged) | 0.999 | 0.998 | 0.786 | 0.014 |
 
-Full outputs:
+Wardbeck uses a similar attack chain to russellmitchell. The holdout is a new environment, with the same kinds of attack steps.
+
+Most of the recall comes from HTTP scan correlation. On both datasets, more than 99% of true-positive alerts are lines grouped because one client produced many 403/404 responses or distinct paths in a short window.
+
+Here, attack period recall is the share of ground-truth label windows that contain at least one true-positive alert. Those windows are derived from each dataset's labels. This definition is separate from the period scores in the AIT papers, so the two numbers are not directly comparable.
+
+## Wardbeck comparison
+
+The comparison below uses AIT-LDS v2.0 Wardbeck intranet access and audit logs only. CyberLens is the frozen tag `ait-frozen-eval` (`66bdfbc`) and does not read the error log. AMiner uses the supplied Wardbeck configs and trains only on lines before the first attack. Both systems are scored on the same test lines: access from the first attack through the end of the concatenated intranet access log, and audit from the first audit attack through the end of the intranet audit log.
+
+| System | Precision | Line recall | Incident recall | False alerts |
+|---|---:|---:|---:|---:|
+| AMiner, Wardbeck configs | 0.999623 | 0.997555 | 22/24 | 2 |
+| CyberLens, frozen | 0.999812 | 0.998308 | 24/24 | 1 |
+| CyberLens, no correlation | 1.000000 | 0.002256 | 10/24 | 0 |
+
+A line is flagged if the detector names that line. An incident is a maximal run of consecutive test lines that share one attack label, and it counts as detected if any of its lines is flagged. This incident count is provisional: it yields 24 incidents, while the configuration-engine paper table lists 9 access incidents and 3 audit incidents.
+
+AMiner learns only from the normal lines. CyberLens mixes in hand-written rules developed on a similar scenario, and that difference favours CyberLens. On this slice, CyberLens line recall comes almost entirely from HTTP scan correlation.
+
+Comparison outputs:
+
+- `ait/compare/scores/summary.json`
+- `ait/compare/scores/aminer_wardbeck_flagged_lines.csv`
+- `ait/compare/scores/cyberlens_flagged_lines.csv`
+- `ait/compare/scores/cyberlens_without_correlation_flagged_lines.csv`
+- `ait/compare/aminer/sample.json`
+
+Earlier full-host outputs:
 
 - `ait/russellmitchell/results/summary.json`
 - `ait/russellmitchell/results/alerts.csv`

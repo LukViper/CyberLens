@@ -1,0 +1,134 @@
+{
+  "definitions": {
+    "test_lines": "Access lines from the first attack through the end of the concatenated intranet access log, and audit lines from the first audit attack through the end of the intranet audit log.",
+    "line_metrics": "A test line is flagged if the detector names that line. Precision and line recall use the AIT line labels.",
+    "incident": "A collective anomaly is a maximal run of consecutive test lines that share one attack label. It is detected if at least one of its lines is flagged.",
+    "false_alerts": "Flagged test lines that have no AIT attack label."
+  },
+  "unmatched_aminer_events": {
+    "access": 0,
+    "audit": 0
+  },
+  "systems": {
+    "aminer_wardbeck": {
+      "combined": {
+        "test_lines": 9921,
+        "labeled_lines": 5318,
+        "flagged_lines": 5307,
+        "true_positives": 5305,
+        "false_alerts": 2,
+        "incidents": 24,
+        "incidents_hit": 22,
+        "precision": 0.999623,
+        "line_recall": 0.997555,
+        "incident_recall": 0.916667
+      },
+      "per_source": {
+        "access": {
+          "test_lines": 9647,
+          "labeled_lines": 5299,
+          "flagged_lines": 5293,
+          "true_positives": 5292,
+          "false_alerts": 1,
+          "precision": 0.999811,
+          "line_recall": 0.998679,
+          "incidents": 20,
+          "incident_recall": 0.9,
+          "incidents_hit": 18
+        },
+        "audit": {
+          "test_lines": 274,
+          "labeled_lines": 19,
+          "flagged_lines": 14,
+          "true_positives": 13,
+          "false_alerts": 1,
+          "precision": 0.928571,
+          "line_recall": 0.684211,
+          "incidents": 4,
+          "incident_recall": 1.0,
+          "incidents_hit": 4
+        }
+      }
+    },
+    "cyberlens": {
+      "combined": {
+        "test_lines": 9921,
+        "labeled_lines": 5318,
+        "flagged_lines": 5310,
+        "true_positives": 5309,
+        "false_alerts": 1,
+        "incidents": 24,
+        "incidents_hit": 24,
+        "precision": 0.999812,
+        "line_recall": 0.998308,
+        "incident_recall": 1.0
+      },
+      "per_source": {
+        "access": {
+          "test_lines": 9647,
+          "labeled_lines": 5299,
+          "flagged_lines": 5300,
+          "true_positives": 5299,
+          "false_alerts": 1,
+          "precision": 0.999811,
+          "line_recall": 1.0,
+          "incidents": 20,
+          "incident_recall": 1.0,
+          "incidents_hit": 20
+        },
+        "audit": {
+          "test_lines": 274,
+          "labeled_lines": 19,
+          "flagged_lines": 10,
+          "true_positives": 10,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "line_recall": 0.526316,
+          "incidents": 4,
+          "incident_recall": 1.0,
+          "incidents_hit": 4
+        }
+      }
+    },
+    "cyberlens_without_correlation": {
+      "combined": {
+        "test_lines": 9921,
+        "labeled_lines": 5318,
+        "flagged_lines": 12,
+        "true_positives": 12,
+        "false_alerts": 0,
+        "incidents": 24,
+        "incidents_hit": 10,
+        "precision": 1.0,
+        "line_recall": 0.002256,
+        "incident_recall": 0.416667
+      },
+      "per_source": {
+        "access": {
+          "test_lines": 9647,
+          "labeled_lines": 5299,
+          "flagged_lines": 2,
+          "true_positives": 2,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "line_recall": 0.000377,
+          "incidents": 20,
+          "incident_recall": 0.3,
+          "incidents_hit": 6
+        },
+        "audit": {
+          "test_lines": 274,
+          "labeled_lines": 19,
+          "flagged_lines": 10,
+          "true_positives": 10,
+          "false_alerts": 0,
+          "precision": 1.0,
+          "line_recall": 0.526316,
+          "incidents": 4,
+          "incident_recall": 1.0,
+          "incidents_hit": 4
+        }
+      }
+    }
+  }
+}
