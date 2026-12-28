@@ -8,13 +8,16 @@ from cyberlens.dns_detect import correlate_dns
 from cyberlens.log_context import parse_log_context
 from cyberlens.schema import CorrelationAlert, EventType, Finding, FindingStatus, NormalizedEvent
 
-MODEL_VERSION = "corr-window-v0.3"
+MODEL_VERSION = "corr-window-v0.4"
 WINDOW = timedelta(minutes=10)
 LONG_WINDOW = timedelta(hours=24)
 BRUTE_FORCE_MIN = 5
 LONG_BRUTE_FORCE_MIN = 10
 PORT_SCAN_MIN = 5
 ENUM_MIN = 5
+SCAN_FAIL_MIN = 10
+SCAN_PATH_MIN = 40
+SCAN_PATH_FAIL_MIN = 8
 
 _SSH_USER = re.compile(
     r"(?:Failed|Accepted)\s+(?:password|publickey)\s+for\s+(?:invalid user\s+)?(\S+)\s+from",
@@ -26,7 +29,7 @@ _UID = re.compile(r"\buid=(\d+)\b")
 _INTERNAL_IP = re.compile(r"^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[0-1])\.)")
 
 _ID_PATH = re.compile(r"^(?P<prefix>.*?/)(?P<id>\d+)(?P<suffix>/.*)?$")
-_SCANNER_UA = re.compile(r"(?i)\b(nikto|nmap|masscan|sqlmap|dirbuster|gobuster|wfuzz)\b")
+_SCANNER_UA = re.compile(r"(?i)\b(nikto|nmap|masscan|sqlmap|dirbuster|gobuster|wfuzz|wpscan)\b")
 _SENSITIVE_PATH = re.compile(
     r"(?i)(/admin|/phpmyadmin|/\.env|/\.git|/backup|/wp-login|/server-status|/config\.php)"
 )
@@ -327,24 +330,34 @@ def _id_enumeration(ip: str, rows) -> list[CorrelationAlert]:
     return out
 
 
-def _path_enumeration(ip: str, rows) -> list[CorrelationAlert]:
-    def interesting(event: NormalizedEvent) -> bool:
-        ctx = parse_log_context(event.raw_text)
-        if ctx.http_path is None:
-            return False
-        ua = ctx.user_agent or ""
-        return bool(_SCANNER_UA.search(ua) or _SENSITIVE_PATH.search(ctx.http_path))
+def _http_probe(event: NormalizedEvent) -> bool:
+    ctx = parse_log_context(event.raw_text)
+    return ctx.format_name in {"access", "error"} and (
+        ctx.http_path is not None or ctx.http_status is not None or ctx.source_ip is not None
+    )
 
+
+def _path_enumeration(ip: str, rows) -> list[CorrelationAlert]:
+    """Flag scanning from request behaviour, not user-agent or path names."""
     out = []
-    for sl in _window_slices(rows, interesting):
-        paths = {
-            (parse_log_context(event.raw_text).http_path or "").split("?", 1)[0]
-            for event, _ in sl
-        }
-        if len(paths) < ENUM_MIN:
+    for sl in _window_slices(rows, _http_probe):
+        fails = 0
+        paths: set[str] = set()
+        involved = []
+        for event, finding in sl:
+            ctx = parse_log_context(event.raw_text)
+            if ctx.http_path:
+                paths.add(ctx.http_path.split("?", 1)[0])
+            if ctx.http_status in {403, 404}:
+                fails += 1
+            involved.append((event, finding))
+        many_fails = fails >= SCAN_FAIL_MIN
+        many_paths = len(paths) >= SCAN_PATH_MIN and fails >= SCAN_PATH_FAIL_MIN
+        if not (many_fails or many_paths):
             continue
         summary = (
-            f"Path enumeration: {ip} requested {len(paths)} sensitive or scanner paths"
+            f"HTTP scan: {ip} produced {fails} HTTP 403/404 responses "
+            f"across {len(paths)} distinct paths"
         )
-        out.append(_alert("enumeration", ip, sl, summary))
+        out.append(_alert("enumeration", ip, involved, summary))
     return out

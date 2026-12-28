@@ -676,3 +676,48 @@ def test_baseline_until_excludes_post_cutoff_logins_from_fit():
     assert "unusual_login" in {a.kind for a in result.events[-1].attacks}
 
 
+def test_behavioural_scan_flags_404_burst_without_scanner_ua():
+    lines = [
+        f'203.0.113.44 - - [24/Jan/2022:03:57:{i:02d} +0000] "GET /probe-{i} HTTP/1.1" 404 12 "-" "Mozilla/5.0"'
+        for i in range(12)
+    ]
+    result = analyze_text("\n".join(lines))
+    assert any(c.kind == "enumeration" and c.source_ip == "203.0.113.44" for c in result.correlations)
+    quiet = analyze_text(
+        "\n".join(
+            f'10.0.0.8 - - [24/Jan/2022:04:00:{i:02d} +0000] "GET /page-{i} HTTP/1.1" 200 12 "-" "Mozilla/5.0"'
+            for i in range(20)
+        )
+    )
+    assert not any(c.kind == "enumeration" for c in quiet.correlations)
+
+
+def test_apache_error_log_groups_with_access_by_client_ip():
+    access = [
+        f'203.0.113.50 - - [24/Jan/2022:03:57:{i:02d} +0000] "GET /missing-{i} HTTP/1.1" 404 12 "-" "Mozilla/5.0"'
+        for i in range(6)
+    ]
+    errors = [
+        f"[Mon Jan 24 03:57:{i:02d}.100000 2022] [php7:error] [pid 1] [client 203.0.113.50:3600{i}] "
+        f"script '/var/www/html/missing-{i}.php' not found or unable to stat"
+        for i in range(6)
+    ]
+    result = analyze_text("\n".join(access + errors))
+    assert any(c.kind == "enumeration" and c.source_ip == "203.0.113.50" for c in result.correlations)
+    err = next(e for e in result.events if "script '" in e.raw_text)
+    assert err.event_type == EventType.SERVICE_ERROR
+    assert err.source_ip == "203.0.113.50"
+
+
+def test_intranet_audit_su_and_shadow_sudo_are_detected():
+    lines = [
+        'type=USER_AUTH msg=audit(1642999060.603:2226): pid=27950 uid=33 auid=4294967295 ses=4294967295 msg=\'op=PAM:authentication acct="jhall" exe="/bin/su" hostname=? addr=? terminal=/dev/pts/1 res=success\'',
+        'type=USER_CMD msg=audit(1642999086.239:2230): pid=27966 uid=1002 auid=4294967295 ses=4294967295 msg=\'cwd="/var/www/intranet.smith.russellmitchell.com/wp-content/uploads/2022/01" cmd=636174202F6574632F736861646F77 terminal=pts/1 res=success\'',
+        'type=USER_START msg=audit(1642999086.243:2232): pid=27966 uid=0 auid=4294967295 ses=4294967295 msg=\'op=PAM:session_open acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=/dev/pts/1 res=success\'',
+    ]
+    result = analyze_text("\n".join(lines))
+    assert "privilege_escalation" in {a.kind for a in result.events[0].attacks}
+    assert "privilege_escalation" in {a.kind for a in result.events[1].attacks}
+    assert "privilege_escalation" in {a.kind for a in result.events[2].attacks}
+
+

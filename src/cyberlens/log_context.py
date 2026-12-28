@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from cyberlens.http_parse import parse_access_log
+from cyberlens.http_parse import parse_access_log, parse_error_log
 from cyberlens.patterns import IP_RE
 
 _SYSLOG_TS = re.compile(
@@ -137,6 +137,19 @@ def parse_log_context(line: str) -> LogContext:
             http_path=req.decoded_path,
             user_agent=req.user_agent,
             format_name="access",
+            host=parse_host(line),
+        )
+    err = parse_error_log(line)
+    if err is not None:
+        return LogContext(
+            source_ip=err.client_ip,
+            timestamp=ts,
+            timestamp_text=ts_text,
+            dest_port=None,
+            http_status=err.status,
+            http_path=err.path,
+            user_agent=None,
+            format_name="error",
             host=parse_host(line),
         )
     src = None

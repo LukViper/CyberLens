@@ -52,7 +52,7 @@ def _norm(text: str) -> str:
 
 def format_score(text: str) -> tuple[EventType, float] | None:
     """High-precision labels for known log formats, applied before the classifier."""
-    from cyberlens.http_parse import parse_access_log
+    from cyberlens.http_parse import parse_access_log, parse_error_log
 
     req = parse_access_log(text)
     if req is not None:
@@ -62,6 +62,8 @@ def format_score(text: str) -> tuple[EventType, float] | None:
         if "/login" in path and req.status in {200, 204, 302, 303}:
             return EventType.AUTHENTICATION_SUCCESS, 0.72
         return EventType.NETWORK_CONNECTION, 0.93
+    if parse_error_log(text) is not None:
+        return EventType.SERVICE_ERROR, 0.9
 
     low = text.lower()
     # Prefer primary security semantics over the surrounding log format.

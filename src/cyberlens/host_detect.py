@@ -16,7 +16,7 @@ from cyberlens.identity import (
 from cyberlens.log_context import parse_log_context
 from cyberlens.schema import AttackHit
 
-MODEL_VERSION = "host-context-v0.2"
+MODEL_VERSION = "host-context-v0.3"
 
 _REVERSE_SHELL = (
     re.compile(r"(?i)/dev/tcp/"),
@@ -45,6 +45,10 @@ _AUDIT_STOP = re.compile(
     r"(?i)(?:Stopped Security Auditing Service|SERVICE_STOP\b.*\bauditd\b|"
     r"systemctl\s+stop\s+auditd)"
 )
+_SU_EXE = re.compile(r'(?i)\bexe="?(?:/usr)?/bin/su"?|\bcomm="su"')
+_SUDO_EXE = re.compile(r'(?i)\bexe="?(?:/usr)?/bin/sudo"?')
+_ACCT = re.compile(r'\bacct="([^"]+)"')
+_SHADOW = re.compile(r"(?i)(?:^|[\s/])(?:cat|less|more|head|tail|cp|dd)\b.+\b(?:/etc/)?(?:shadow|gshadow)\b|/etc/shadow\b")
 _BACKUP_PATH = re.compile(r"(?i)(?:^|[\s=])/?(?:backup|var/backups|vault)/")
 _STAGING_PATH = re.compile(r"(?i)(?:/dev/shm/|/tmp/\.|/tmp/[^/\s]+)")
 _DUMP = re.compile(r"(?i)\bmysqldump\b")
@@ -176,11 +180,68 @@ def _context_exfil(line: str, joined: JoinedAudit | None) -> list[AttackHit]:
     return hits
 
 
+def _audit_account_switch(line: str, joined: JoinedAudit | None) -> list[AttackHit]:
+    """Detect service-account su and sudo commands that audit stores as USER_CMD."""
+    hits: list[AttackHit] = []
+    uid = (joined.uid if joined else None) or None
+    if not uid:
+        m = re.search(r"\buid=(\d+)\b", line)
+        uid = m.group(1) if m else None
+    user = user_name(uid)
+    exe = (joined.exe if joined else None) or ""
+    command = (joined.command if joined and joined.command else "") or ""
+    acct_m = _ACCT.search(line)
+    acct = acct_m.group(1) if acct_m else None
+    success = "res=success" in line or "res=success" in line.replace("'", "")
+
+    if is_service_account(uid, user) and (_SU_EXE.search(line) or basename(exe) == "su"):
+        if success or "USER_AUTH" in line or "USER_START" in line or "CRED_ACQ" in line:
+            target = acct or "another account"
+            if target not in {user, "www-data", "apache", "nginx"}:
+                hits.append(
+                    _hit(
+                        "privilege_escalation",
+                        "audit",
+                        f"{user or uid} switched to {target} via su",
+                        line,
+                        "service-account-su",
+                        0.96,
+                    )
+                )
+
+    hay = command or line
+    if _SHADOW.search(hay) or _SHADOW.search(line):
+        hits.append(
+            _hit(
+                "privilege_escalation",
+                "audit_command",
+                (command or hay)[:180],
+                hay,
+                "shadow-read",
+                0.95,
+            )
+        )
+    elif (_SUDO_EXE.search(line) or basename(exe) == "sudo") and command and command != exe:
+        if _SHADOW.search(command) or re.search(r"(?i)\b(?:/etc/shadow|useradd|chmod\s+u\+s)\b", command):
+            hits.append(
+                _hit(
+                    "privilege_escalation",
+                    "audit_command",
+                    command[:180],
+                    command,
+                    "sudo-sensitive-command",
+                    0.94,
+                )
+            )
+    return hits
+
+
 def detect_host(line: str, joined: JoinedAudit | None = None) -> list[AttackHit]:
     hits: list[AttackHit] = []
     actor = _service_account_exec(line, joined)
     if actor:
         hits.append(actor)
+    hits.extend(_audit_account_switch(line, joined))
     hits.extend(_context_exfil(line, joined))
 
     haystacks: list[tuple[str, str]] = [("raw", line)]

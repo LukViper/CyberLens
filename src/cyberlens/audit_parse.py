@@ -85,6 +85,20 @@ def join_audit_lines(lines: list[str]) -> dict[int, JoinedAudit]:
         joined.line_indexes.append(idx)
         if rec.node and not joined.node:
             joined.node = rec.node
+        if rec.fields.get("auid") and not joined.auid:
+            joined.auid = rec.fields.get("auid")
+        if rec.fields.get("uid") and not joined.uid:
+            joined.uid = rec.fields.get("uid")
+        if rec.fields.get("euid") and not joined.euid:
+            joined.euid = rec.fields.get("euid")
+        if rec.fields.get("exe") and not joined.exe:
+            joined.exe = rec.fields.get("exe")
+        if rec.fields.get("comm") and not joined.comm:
+            joined.comm = rec.fields.get("comm")
+        if rec.fields.get("pid") and not joined.pid:
+            joined.pid = rec.fields.get("pid")
+        if rec.fields.get("ppid") and not joined.ppid:
+            joined.ppid = rec.fields.get("ppid")
         if rec.rec_type == "SYSCALL":
             joined.auid = rec.fields.get("auid", joined.auid)
             joined.uid = rec.fields.get("uid", joined.uid)
@@ -93,6 +107,10 @@ def join_audit_lines(lines: list[str]) -> dict[int, JoinedAudit]:
             joined.comm = rec.fields.get("comm", joined.comm)
             joined.pid = rec.fields.get("pid", joined.pid)
             joined.ppid = rec.fields.get("ppid", joined.ppid)
+        if rec.rec_type == "USER_CMD" and rec.fields.get("cmd"):
+            command = decode_audit_arg(rec.fields["cmd"])
+            joined.command = command
+            joined.args = command.split()
         if rec.rec_type == "EXECVE":
             argc = rec.fields.get("argc")
             args: list[str] = []
@@ -110,11 +128,19 @@ def join_audit_lines(lines: list[str]) -> dict[int, JoinedAudit]:
                 joined.args = args
                 joined.command = " ".join(args)
     by_pid: dict[tuple[str | None, str], JoinedAudit] = {}
+    cmd_by_pid: dict[tuple[str | None, str], str] = {}
     for joined in groups.values():
         if joined.pid:
             by_pid[(joined.node, joined.pid)] = joined
+            if joined.command and joined.command != joined.exe:
+                cmd_by_pid[(joined.node, joined.pid)] = joined.command
     by_line: dict[int, JoinedAudit] = {}
     for joined in groups.values():
+        if joined.pid and (not joined.command or joined.command == joined.exe):
+            carried = cmd_by_pid.get((joined.node, joined.pid))
+            if carried:
+                joined.command = carried
+                joined.args = carried.split()
         if not joined.command and joined.exe:
             joined.command = joined.exe
         if joined.ppid:
