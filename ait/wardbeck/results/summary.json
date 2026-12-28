@@ -1,0 +1,821 @@
+{
+  "dataset": "wardbeck",
+  "precision": 0.999252,
+  "line_recall": 0.997945,
+  "attack_period_recall": 0.785714,
+  "label_period_recall": 0.785714,
+  "false_alerts_per_1000_benign_lines": 0.014153,
+  "counts": {
+    "files": 62,
+    "alerts": 5346,
+    "true_positives": 5342,
+    "false_positives": 4,
+    "labeled_lines": 5353,
+    "labeled_lines_hit": 5342,
+    "benign_lines": 282628
+  },
+  "attack_periods": {
+    "dnsteal": false,
+    "exfiltration-service": false,
+    "attacker": false,
+    "service_scan": true,
+    "foothold": true,
+    "attacker_http": true,
+    "wpscan": true,
+    "dirb": true,
+    "webshell_upload": true,
+    "webshell_cmd": true,
+    "escalate": true,
+    "attacker_change_user": true,
+    "escalated_command": true,
+    "escalated_sudo_command": true
+  },
+  "attack_period_windows": {
+    "dnsteal": {
+      "start": "2022-01-20 22:12:28",
+      "end": "2022-01-20 22:12:28"
+    },
+    "exfiltration-service": {
+      "start": "2022-01-20 22:12:28",
+      "end": "2022-01-20 22:12:28"
+    },
+    "attacker": {
+      "start": "2022-01-20 22:12:28",
+      "end": "2022-01-20 22:12:28"
+    },
+    "service_scan": {
+      "start": "2022-01-23 12:11:07",
+      "end": "2022-01-23 12:11:15"
+    },
+    "foothold": {
+      "start": "2022-01-23 12:11:07",
+      "end": "2022-01-23 12:13:43"
+    },
+    "attacker_http": {
+      "start": "2022-01-23 12:11:15",
+      "end": "2022-01-23 12:13:43"
+    },
+    "wpscan": {
+      "start": "2022-01-23 12:11:29",
+      "end": "2022-01-23 12:11:41"
+    },
+    "dirb": {
+      "start": "2022-01-23 12:11:49",
+      "end": "2022-01-23 12:12:02"
+    },
+    "webshell_upload": {
+      "start": "2022-01-23 12:12:17",
+      "end": "2022-01-23 12:12:19"
+    },
+    "webshell_cmd": {
+      "start": "2022-01-23 12:12:21",
+      "end": "2022-01-23 12:14:14"
+    },
+    "escalate": {
+      "start": "2022-01-23 12:13:45",
+      "end": "2022-01-23 12:55:19"
+    },
+    "attacker_change_user": {
+      "start": "2022-01-23 12:55:01",
+      "end": "2022-01-23 12:55:01"
+    },
+    "escalated_command": {
+      "start": "2022-01-23 12:55:15",
+      "end": "2022-01-23 12:55:19"
+    },
+    "escalated_sudo_command": {
+      "start": "2022-01-23 12:55:15",
+      "end": "2022-01-23 12:55:19"
+    }
+  },
+  "label_periods": {
+    "escalated_command": true,
+    "service_scan": true,
+    "webshell_upload": true,
+    "attacker_change_user": true,
+    "attacker_http": true,
+    "dirb": true,
+    "exfiltration-service": false,
+    "escalate": true,
+    "foothold": true,
+    "dnsteal": false,
+    "wpscan": true,
+    "escalated_sudo_command": true,
+    "attacker": false,
+    "webshell_cmd": true
+  },
+  "baseline_until": "2022-01-20 22:12:28",
+  "per_file": [
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/cloud_share/logs/apache2/access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/cloud_share/logs/apache2/error.log.1",
+      "lines": 226,
+      "labeled_lines": 0,
+      "benign_lines": 226,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/cloud_share/logs/apache2/error.log.2",
+      "lines": 485,
+      "labeled_lines": 0,
+      "benign_lines": 485,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/cloud_share/logs/apache2/error.log.3",
+      "lines": 551,
+      "labeled_lines": 0,
+      "benign_lines": 551,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/cloud_share/logs/apache2/error.log.4",
+      "lines": 153,
+      "labeled_lines": 0,
+      "benign_lines": 153,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/cloud_share/logs/apache2/error.log.5",
+      "lines": 1,
+      "labeled_lines": 0,
+      "benign_lines": 1,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/cloud_share/logs/apache2/other_vhosts_access.log.1",
+      "lines": 9917,
+      "labeled_lines": 0,
+      "benign_lines": 9917,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/cloud_share/logs/apache2/other_vhosts_access.log.2",
+      "lines": 10287,
+      "labeled_lines": 0,
+      "benign_lines": 10287,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/cloud_share/logs/apache2/other_vhosts_access.log.3",
+      "lines": 11605,
+      "labeled_lines": 0,
+      "benign_lines": 11605,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/cloud_share/logs/apache2/other_vhosts_access.log.4",
+      "lines": 9567,
+      "labeled_lines": 0,
+      "benign_lines": 9567,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/cloud_share/logs/apache2/other_vhosts_access.log.5",
+      "lines": 13232,
+      "labeled_lines": 0,
+      "benign_lines": 13232,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/cloud_share/logs/audit/audit.log",
+      "lines": 5708,
+      "labeled_lines": 0,
+      "benign_lines": 5708,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/inet-firewall/logs/audit/audit.log",
+      "lines": 876,
+      "labeled_lines": 0,
+      "benign_lines": 876,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/internal_share/logs/audit/audit.log",
+      "lines": 898,
+      "labeled_lines": 2,
+      "benign_lines": 896,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 2,
+      "labels": [
+        "attacker",
+        "dnsteal",
+        "exfiltration-service"
+      ]
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/error.log.1",
+      "lines": 3855,
+      "labeled_lines": 0,
+      "benign_lines": 3855,
+      "alerts": 1,
+      "true_positives": 0,
+      "false_positives": 1,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/error.log.2",
+      "lines": 3,
+      "labeled_lines": 0,
+      "benign_lines": 3,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/error.log.3",
+      "lines": 3,
+      "labeled_lines": 0,
+      "benign_lines": 3,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/error.log.4",
+      "lines": 3,
+      "labeled_lines": 0,
+      "benign_lines": 3,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/error.log.5",
+      "lines": 1,
+      "labeled_lines": 0,
+      "benign_lines": 1,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/intranet.hurstwong.wardbeck.info-access.log.1",
+      "lines": 11262,
+      "labeled_lines": 5299,
+      "benign_lines": 5963,
+      "alerts": 5300,
+      "true_positives": 5299,
+      "false_positives": 1,
+      "missed_labeled_lines": 0,
+      "labels": [
+        "attacker_http",
+        "dirb",
+        "escalate",
+        "foothold",
+        "service_scan",
+        "webshell_cmd",
+        "webshell_upload",
+        "wpscan"
+      ]
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/intranet.hurstwong.wardbeck.info-error.log.1",
+      "lines": 33,
+      "labeled_lines": 33,
+      "benign_lines": 0,
+      "alerts": 33,
+      "true_positives": 33,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": [
+        "attacker_http",
+        "dirb",
+        "foothold",
+        "wpscan"
+      ]
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/intranet.hurstwong.wardbeck.info-access.log.2",
+      "lines": 6158,
+      "labeled_lines": 0,
+      "benign_lines": 6158,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/intranet.hurstwong.wardbeck.info-error.log.2",
+      "lines": 2,
+      "labeled_lines": 0,
+      "benign_lines": 2,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/intranet.hurstwong.wardbeck.info-access.log.3",
+      "lines": 8773,
+      "labeled_lines": 0,
+      "benign_lines": 8773,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/intranet.hurstwong.wardbeck.info-error.log.3",
+      "lines": 2,
+      "labeled_lines": 0,
+      "benign_lines": 2,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/intranet.hurstwong.wardbeck.info-access.log.4",
+      "lines": 7434,
+      "labeled_lines": 0,
+      "benign_lines": 7434,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/intranet.hurstwong.wardbeck.info-access.log.5",
+      "lines": 8474,
+      "labeled_lines": 0,
+      "benign_lines": 8474,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/intranet.hurstwong.wardbeck.info-error.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/apache2/other_vhosts_access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/intranet_server/logs/audit/audit.log",
+      "lines": 2919,
+      "labeled_lines": 19,
+      "benign_lines": 2900,
+      "alerts": 12,
+      "true_positives": 10,
+      "false_positives": 2,
+      "missed_labeled_lines": 9,
+      "labels": [
+        "attacker_change_user",
+        "escalate",
+        "escalated_command",
+        "escalated_sudo_command"
+      ]
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/mail/logs/audit/audit.log",
+      "lines": 15380,
+      "labeled_lines": 0,
+      "benign_lines": 15380,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/vpn/logs/audit/audit.log",
+      "lines": 876,
+      "labeled_lines": 0,
+      "benign_lines": 876,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/cloud.hurstwong.wardbeck.info-access.log.1",
+      "lines": 9841,
+      "labeled_lines": 0,
+      "benign_lines": 9841,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/cloud.hurstwong.wardbeck.info-access.log.2",
+      "lines": 10215,
+      "labeled_lines": 0,
+      "benign_lines": 10215,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/cloud.hurstwong.wardbeck.info-access.log.3",
+      "lines": 11468,
+      "labeled_lines": 0,
+      "benign_lines": 11468,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/cloud.hurstwong.wardbeck.info-access.log.4",
+      "lines": 9473,
+      "labeled_lines": 0,
+      "benign_lines": 9473,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/cloud.hurstwong.wardbeck.info-access.log.5",
+      "lines": 13094,
+      "labeled_lines": 0,
+      "benign_lines": 13094,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/cloud.hurstwong.wardbeck.info-error.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/error.log.1",
+      "lines": 2,
+      "labeled_lines": 0,
+      "benign_lines": 2,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/error.log.2",
+      "lines": 3,
+      "labeled_lines": 0,
+      "benign_lines": 3,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/error.log.3",
+      "lines": 3,
+      "labeled_lines": 0,
+      "benign_lines": 3,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/error.log.4",
+      "lines": 3,
+      "labeled_lines": 0,
+      "benign_lines": 3,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/error.log.5",
+      "lines": 1,
+      "labeled_lines": 0,
+      "benign_lines": 1,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/mail.hurstwong.wardbeck.info-access.log.1",
+      "lines": 16363,
+      "labeled_lines": 0,
+      "benign_lines": 16363,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/mail.hurstwong.wardbeck.info-access.log.2",
+      "lines": 18659,
+      "labeled_lines": 0,
+      "benign_lines": 18659,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/mail.hurstwong.wardbeck.info-access.log.3",
+      "lines": 20222,
+      "labeled_lines": 0,
+      "benign_lines": 20222,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/mail.hurstwong.wardbeck.info-access.log.4",
+      "lines": 19744,
+      "labeled_lines": 0,
+      "benign_lines": 19744,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/mail.hurstwong.wardbeck.info-access.log.5",
+      "lines": 19215,
+      "labeled_lines": 0,
+      "benign_lines": 19215,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/mail.hurstwong.wardbeck.info-error.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/other_vhosts_access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/proxy-access.log.1",
+      "lines": 1466,
+      "labeled_lines": 0,
+      "benign_lines": 1466,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/proxy-error.log.1",
+      "lines": 1,
+      "labeled_lines": 0,
+      "benign_lines": 1,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/proxy-access.log.2",
+      "lines": 1586,
+      "labeled_lines": 0,
+      "benign_lines": 1586,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/proxy-error.log.2",
+      "lines": 1,
+      "labeled_lines": 0,
+      "benign_lines": 1,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/proxy-access.log.3",
+      "lines": 1701,
+      "labeled_lines": 0,
+      "benign_lines": 1701,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/proxy-error.log.3",
+      "lines": 1,
+      "labeled_lines": 0,
+      "benign_lines": 1,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/proxy-access.log.4",
+      "lines": 1610,
+      "labeled_lines": 0,
+      "benign_lines": 1610,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/proxy-error.log.4",
+      "lines": 1,
+      "labeled_lines": 0,
+      "benign_lines": 1,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/apache2/proxy-access.log.5",
+      "lines": 1826,
+      "labeled_lines": 0,
+      "benign_lines": 1826,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "/home/luk_viper/CyberLens/ait/wardbeck/data/gather/webserver/logs/audit/audit.log",
+      "lines": 2798,
+      "labeled_lines": 0,
+      "benign_lines": 2798,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    }
+  ],
+  "notes": [
+    "Attack periods are the time spans of each ground-truth label in this dataset.",
+    "attack_period_recall counts a period hit only when a true-positive alert timestamp falls inside that label window.",
+    "Precision is alert-line precision against line labels.",
+    "Host baseline was fitted only on lines before the first labeled attack timestamp, and rule-hit lines were excluded from the fit."
+  ]
+}

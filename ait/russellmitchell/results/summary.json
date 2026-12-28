@@ -1,0 +1,788 @@
+{
+  "dataset": "russellmitchell",
+  "precision": 0.993709,
+  "line_recall": 0.999742,
+  "attack_period_recall": 0.785714,
+  "label_period_recall": 0.785714,
+  "false_alerts_per_1000_benign_lines": 0.411098,
+  "counts": {
+    "files": 59,
+    "alerts": 7789,
+    "true_positives": 7740,
+    "false_positives": 49,
+    "labeled_lines": 7742,
+    "labeled_lines_hit": 7740,
+    "benign_lines": 119193
+  },
+  "attack_periods": {
+    "dnsteal": false,
+    "exfiltration-service": false,
+    "attacker": false,
+    "service_scan": true,
+    "foothold": true,
+    "attacker_http": true,
+    "dirb": true,
+    "wpscan": true,
+    "webshell_upload": true,
+    "webshell_cmd": true,
+    "escalate": true,
+    "attacker_change_user": true,
+    "escalated_command": true,
+    "escalated_sudo_command": true
+  },
+  "attack_period_windows": {
+    "dnsteal": {
+      "start": "2022-01-24 13:50:39",
+      "end": "2022-01-24 13:50:39"
+    },
+    "exfiltration-service": {
+      "start": "2022-01-24 13:50:39",
+      "end": "2022-01-24 13:50:39"
+    },
+    "attacker": {
+      "start": "2022-01-24 13:50:39",
+      "end": "2022-01-24 13:50:39"
+    },
+    "service_scan": {
+      "start": "2022-01-24 03:56:53",
+      "end": "2022-01-24 03:57:01"
+    },
+    "foothold": {
+      "start": "2022-01-24 03:56:53",
+      "end": "2022-01-24 03:59:19"
+    },
+    "attacker_http": {
+      "start": "2022-01-24 03:57:01",
+      "end": "2022-01-24 03:59:19"
+    },
+    "dirb": {
+      "start": "2022-01-24 03:57:26",
+      "end": "2022-01-24 03:57:39"
+    },
+    "wpscan": {
+      "start": "2022-01-24 03:57:52",
+      "end": "2022-01-24 03:58:12"
+    },
+    "webshell_upload": {
+      "start": "2022-01-24 03:58:20",
+      "end": "2022-01-24 03:58:20"
+    },
+    "webshell_cmd": {
+      "start": "2022-01-24 03:58:23",
+      "end": "2022-01-24 03:59:48"
+    },
+    "escalate": {
+      "start": "2022-01-24 03:59:22",
+      "end": "2022-01-24 04:38:06"
+    },
+    "attacker_change_user": {
+      "start": "2022-01-24 04:37:40",
+      "end": "2022-01-24 04:37:40"
+    },
+    "escalated_command": {
+      "start": "2022-01-24 04:38:06",
+      "end": "2022-01-24 04:38:06"
+    },
+    "escalated_sudo_command": {
+      "start": "2022-01-24 04:38:06",
+      "end": "2022-01-24 04:38:06"
+    }
+  },
+  "label_periods": {
+    "foothold": true,
+    "escalate": true,
+    "attacker_change_user": true,
+    "dirb": true,
+    "service_scan": true,
+    "attacker": false,
+    "escalated_command": true,
+    "dnsteal": false,
+    "wpscan": true,
+    "attacker_http": true,
+    "webshell_cmd": true,
+    "webshell_upload": true,
+    "exfiltration-service": false,
+    "escalated_sudo_command": true
+  },
+  "baseline_until": "2022-01-24 03:56:53",
+  "per_file": [
+    {
+      "file": "ait/data/gather/cloud_share/logs/apache2/access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/cloud_share/logs/apache2/error.log.1",
+      "lines": 2,
+      "labeled_lines": 0,
+      "benign_lines": 2,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/cloud_share/logs/apache2/error.log.2",
+      "lines": 241,
+      "labeled_lines": 0,
+      "benign_lines": 241,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/cloud_share/logs/apache2/error.log.3",
+      "lines": 675,
+      "labeled_lines": 0,
+      "benign_lines": 675,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/cloud_share/logs/apache2/error.log.4",
+      "lines": 1,
+      "labeled_lines": 0,
+      "benign_lines": 1,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/cloud_share/logs/apache2/other_vhosts_access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/cloud_share/logs/apache2/other_vhosts_access.log.1",
+      "lines": 5546,
+      "labeled_lines": 0,
+      "benign_lines": 5546,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/cloud_share/logs/apache2/other_vhosts_access.log.2",
+      "lines": 6954,
+      "labeled_lines": 0,
+      "benign_lines": 6954,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/cloud_share/logs/apache2/other_vhosts_access.log.3",
+      "lines": 7591,
+      "labeled_lines": 0,
+      "benign_lines": 7591,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/cloud_share/logs/apache2/other_vhosts_access.log.4",
+      "lines": 7409,
+      "labeled_lines": 0,
+      "benign_lines": 7409,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/cloud_share/logs/audit/audit.log",
+      "lines": 4588,
+      "labeled_lines": 0,
+      "benign_lines": 4588,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/inet-firewall/logs/audit/audit.log",
+      "lines": 726,
+      "labeled_lines": 0,
+      "benign_lines": 726,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/internal_share/logs/audit/audit.log",
+      "lines": 732,
+      "labeled_lines": 2,
+      "benign_lines": 730,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 2,
+      "labels": [
+        "attacker",
+        "dnsteal",
+        "exfiltration-service"
+      ]
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/error.log.1",
+      "lines": 2,
+      "labeled_lines": 0,
+      "benign_lines": 2,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/error.log.2",
+      "lines": 3856,
+      "labeled_lines": 0,
+      "benign_lines": 3856,
+      "alerts": 1,
+      "true_positives": 0,
+      "false_positives": 1,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/error.log.3",
+      "lines": 3,
+      "labeled_lines": 0,
+      "benign_lines": 3,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/error.log.4",
+      "lines": 1,
+      "labeled_lines": 0,
+      "benign_lines": 1,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/intranet.smith.russellmitchell.com-error.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.1",
+      "lines": 601,
+      "labeled_lines": 0,
+      "benign_lines": 601,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/intranet.smith.russellmitchell.com-error.log.1",
+      "lines": 2,
+      "labeled_lines": 0,
+      "benign_lines": 2,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2",
+      "lines": 8530,
+      "labeled_lines": 7695,
+      "benign_lines": 835,
+      "alerts": 7695,
+      "true_positives": 7695,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": [
+        "attacker_http",
+        "dirb",
+        "escalate",
+        "foothold",
+        "service_scan",
+        "webshell_cmd",
+        "webshell_upload",
+        "wpscan"
+      ]
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/intranet.smith.russellmitchell.com-error.log.2",
+      "lines": 36,
+      "labeled_lines": 36,
+      "benign_lines": 0,
+      "alerts": 36,
+      "true_positives": 36,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": [
+        "attacker_http",
+        "dirb",
+        "foothold",
+        "wpscan"
+      ]
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.3",
+      "lines": 933,
+      "labeled_lines": 0,
+      "benign_lines": 933,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/intranet.smith.russellmitchell.com-error.log.3",
+      "lines": 2,
+      "labeled_lines": 0,
+      "benign_lines": 2,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.4",
+      "lines": 1120,
+      "labeled_lines": 0,
+      "benign_lines": 1120,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/apache2/other_vhosts_access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/intranet_server/logs/audit/audit.log",
+      "lines": 2316,
+      "labeled_lines": 9,
+      "benign_lines": 2307,
+      "alerts": 9,
+      "true_positives": 9,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": [
+        "attacker_change_user",
+        "escalate",
+        "escalated_command",
+        "escalated_sudo_command"
+      ]
+    },
+    {
+      "file": "ait/data/gather/mail/logs/audit/audit.log",
+      "lines": 7388,
+      "labeled_lines": 0,
+      "benign_lines": 7388,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/vpn/logs/audit/audit.log",
+      "lines": 726,
+      "labeled_lines": 0,
+      "benign_lines": 726,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/cloud.smith.russellmitchell.com-access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/cloud.smith.russellmitchell.com-error.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/cloud.smith.russellmitchell.com-access.log.1",
+      "lines": 5515,
+      "labeled_lines": 0,
+      "benign_lines": 5515,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/cloud.smith.russellmitchell.com-error.log.1",
+      "lines": 1,
+      "labeled_lines": 0,
+      "benign_lines": 1,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/cloud.smith.russellmitchell.com-access.log.2",
+      "lines": 6869,
+      "labeled_lines": 0,
+      "benign_lines": 6869,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/cloud.smith.russellmitchell.com-access.log.3",
+      "lines": 7541,
+      "labeled_lines": 0,
+      "benign_lines": 7541,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/cloud.smith.russellmitchell.com-access.log.4",
+      "lines": 7366,
+      "labeled_lines": 0,
+      "benign_lines": 7366,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/error.log.1",
+      "lines": 2,
+      "labeled_lines": 0,
+      "benign_lines": 2,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/error.log.2",
+      "lines": 3,
+      "labeled_lines": 0,
+      "benign_lines": 3,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/error.log.3",
+      "lines": 3,
+      "labeled_lines": 0,
+      "benign_lines": 3,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/error.log.4",
+      "lines": 1,
+      "labeled_lines": 0,
+      "benign_lines": 1,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/mail.smith.russellmitchell.com-access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/mail.smith.russellmitchell.com-error.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/mail.smith.russellmitchell.com-access.log.1",
+      "lines": 9488,
+      "labeled_lines": 0,
+      "benign_lines": 9488,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/mail.smith.russellmitchell.com-access.log.2",
+      "lines": 8783,
+      "labeled_lines": 0,
+      "benign_lines": 8783,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/mail.smith.russellmitchell.com-access.log.3",
+      "lines": 8025,
+      "labeled_lines": 0,
+      "benign_lines": 8025,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/mail.smith.russellmitchell.com-access.log.4",
+      "lines": 8215,
+      "labeled_lines": 0,
+      "benign_lines": 8215,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/other_vhosts_access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/proxy-access.log",
+      "lines": 0,
+      "labeled_lines": 0,
+      "benign_lines": 0,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/proxy-access.log.1",
+      "lines": 772,
+      "labeled_lines": 0,
+      "benign_lines": 772,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/proxy-error.log.1",
+      "lines": 1,
+      "labeled_lines": 0,
+      "benign_lines": 1,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/proxy-access.log.2",
+      "lines": 818,
+      "labeled_lines": 0,
+      "benign_lines": 818,
+      "alerts": 24,
+      "true_positives": 0,
+      "false_positives": 24,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/proxy-error.log.2",
+      "lines": 25,
+      "labeled_lines": 0,
+      "benign_lines": 25,
+      "alerts": 24,
+      "true_positives": 0,
+      "false_positives": 24,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/proxy-access.log.3",
+      "lines": 653,
+      "labeled_lines": 0,
+      "benign_lines": 653,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/proxy-error.log.3",
+      "lines": 1,
+      "labeled_lines": 0,
+      "benign_lines": 1,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/apache2/proxy-access.log.4",
+      "lines": 608,
+      "labeled_lines": 0,
+      "benign_lines": 608,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    },
+    {
+      "file": "ait/data/gather/webserver/logs/audit/audit.log",
+      "lines": 2264,
+      "labeled_lines": 0,
+      "benign_lines": 2264,
+      "alerts": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "missed_labeled_lines": 0,
+      "labels": []
+    }
+  ],
+  "notes": [
+    "Attack periods are the time spans of each ground-truth label in this dataset.",
+    "attack_period_recall counts a period hit only when a true-positive alert timestamp falls inside that label window.",
+    "Precision is alert-line precision against line labels.",
+    "Host baseline was fitted only on lines before the first labeled attack timestamp, and rule-hit lines were excluded from the fit."
+  ]
+}

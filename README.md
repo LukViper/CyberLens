@@ -38,6 +38,26 @@ cyberlens serve --port 8080
 
 Open http://127.0.0.1:8080 — paste log lines and view highlighted entities, links, and CVE candidates.
 
+## AIT-LDS evaluation
+
+```bash
+bash run_ait.sh wardbeck
+```
+
+Frozen scores from tag `ait-frozen-eval` (`66bdfbc`):
+
+| Dataset | Precision | Line recall | Attack period recall | False alerts / 1,000 benign lines |
+|---|---|---|---|---|
+| russellmitchell (development) | 0.994 | 0.9997 | 0.786 | 0.411 |
+| wardbeck (holdout, rules unchanged) | 0.999 | 0.998 | 0.786 | 0.014 |
+
+Full outputs:
+
+- `ait/russellmitchell/results/summary.json`
+- `ait/russellmitchell/results/alerts.csv`
+- `ait/wardbeck/results/summary.json`
+- `ait/wardbeck/results/alerts.csv`
+
 ## Evaluate baselines
 
 ```bash
