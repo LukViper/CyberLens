@@ -51,6 +51,39 @@ def main(argv: list[str] | None = None) -> int:
     p_srv.add_argument("--data-dir", type=Path, default=None)
     p_srv.add_argument("--db-path", type=Path, default=None, help="SQLite audit store path")
 
+    p_in = sub.add_parser(
+        "inspect",
+        help="Read this device's logs and report crashes, culprits, and solutions",
+    )
+    p_in.add_argument("--json", action="store_true", help="Machine-readable health report")
+    p_in.add_argument(
+        "--updateguard",
+        action="store_true",
+        help="Emit the UpdateGuard bridge payload instead of the health report",
+    )
+    p_in.add_argument("--online", action="store_true", help="Look up solutions on the web for this device/model/versions")
+    p_in.add_argument("--offline", action="store_true", help="Skip web lookup (default)")
+    p_in.add_argument("--hours", type=int, default=48, help="How far back to read live logs (1-336)")
+    p_in.add_argument("--log-file", type=Path, default=None, help="Analyze a log file instead of live device logs")
+    p_in.add_argument("--windows-xml", type=Path, default=None, help="Analyze exported Windows Event XML")
+    p_in.add_argument("--platform", choices=["linux", "windows"], default=None, help="Override platform detection")
+    p_in.add_argument("--out", type=Path, default=None, help="Write the user report to this file")
+
+    p_app = sub.add_parser("app", help="Open the CyberLens desktop dashboard")
+    p_app.add_argument("--browser", action="store_true", help="Open the dashboard in a local browser instead of the desktop window")
+    p_app.add_argument("--host", default=None, help="Bind host when using --browser (defaults to 127.0.0.1)")
+    p_app.add_argument("--port", type=int, default=8090, help="Bind port when using --browser (default 8090)")
+    p_app.add_argument("--no-scan", action="store_true", help="Open the dashboard without scanning immediately")
+    p_app.add_argument("--data-dir", type=Path, default=None)
+    p_app.add_argument("--db-path", type=Path, default=None)
+
+    p_chat = sub.add_parser("chat", help="Ask the BYOK assistant how to fix the latest scan")
+    p_chat.add_argument("message", nargs="+", help="Question about the detected error")
+    p_chat.add_argument("--incident", default=None, help="Incident id such as inc-001")
+    p_chat.add_argument("--scan", action="store_true", help="Scan the device before asking")
+    p_chat.add_argument("--online", action="store_true", help="Include web lookup when scanning")
+    p_chat.add_argument("--hours", type=int, default=48)
+
     args = parser.parse_args(argv)
 
     if args.cmd == "eval":
@@ -72,6 +105,15 @@ def main(argv: list[str] | None = None) -> int:
 
         serve(host=args.host, port=args.port, data_dir=args.data_dir, db_path=args.db_path)
         return 0
+
+    if args.cmd == "inspect":
+        return _inspect(args)
+
+    if args.cmd == "app":
+        return _app(args)
+
+    if args.cmd == "chat":
+        return _chat(args)
 
     opts = PipelineOptions(
         ner_backend=args.ner_backend,
@@ -193,6 +235,70 @@ def main(argv: list[str] | None = None) -> int:
     if args.html:
         print(f"Wrote HTML report: {args.html}")
     return 0
+
+
+def _app(args: argparse.Namespace) -> int:
+    if args.browser:
+        from cyberlens.webapp import serve
+
+        host = args.host or "127.0.0.1"
+        print(f"CyberLens Device Health: http://{host}:{args.port}/app")
+        print("Analyst UI remains at /  ·  AI uses your own key from the app settings.")
+        serve(host=host, port=args.port, data_dir=args.data_dir, db_path=args.db_path)
+        return 0
+    from cyberlens.desktop_app import launch_desktop
+
+    launch_desktop(auto_scan=not args.no_scan)
+    return 0
+
+
+def _chat(args: argparse.Namespace) -> int:
+    from cyberlens.utility.ai_chat import AiChatError, chat_about_report
+    from cyberlens.utility.byok import load_last_report, save_last_report
+    from cyberlens.utility.inspect import inspect_device
+
+    report = None if args.scan else load_last_report()
+    if report is None:
+        scanned = inspect_device(hours=args.hours, online=bool(args.online))
+        report = scanned.to_dict()
+        save_last_report(report)
+    try:
+        reply = chat_about_report(report, " ".join(args.message), incident_id=args.incident)
+    except AiChatError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print(reply)
+    return 0
+
+
+def _inspect(args: argparse.Namespace) -> int:
+    from cyberlens.utility import format_user_report, inspect_device, to_updateguard_payload
+
+    online = bool(args.online) and not bool(args.offline)
+    windows_xml = None
+    if args.windows_xml:
+        windows_xml = args.windows_xml.read_text(encoding="utf-8", errors="replace")
+    report = inspect_device(
+        hours=args.hours,
+        online=online,
+        log_path=args.log_file,
+        windows_xml=windows_xml,
+        platform_name=args.platform,
+        live_logs=args.log_file is None and windows_xml is None,
+    )
+    from cyberlens.utility.byok import save_last_report
+
+    save_last_report(report.to_dict())
+    if args.updateguard:
+        text = json.dumps(to_updateguard_payload(report), indent=2)
+    elif args.json:
+        text = json.dumps(report.to_dict(), indent=2)
+    else:
+        text = format_user_report(report)
+    if args.out:
+        args.out.write_text(text, encoding="utf-8")
+    print(text, end="" if text.endswith("\n") else "\n")
+    return 0 if report.status == "clean" else 1
 
 
 if __name__ == "__main__":

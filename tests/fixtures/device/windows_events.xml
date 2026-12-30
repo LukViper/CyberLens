@@ -1,0 +1,46 @@
+<Event>
+  <System>
+    <Provider Name="Application Error"/>
+    <EventID>1000</EventID>
+    <Level>2</Level>
+    <TimeCreated SystemTime="2026-12-28T10:00:00.0000000Z"/>
+  </System>
+  <EventData>
+    <Data>Game.exe</Data>
+    <Data>1.2.3.4</Data>
+    <Data>nvwgf2umx.dll</Data>
+  </EventData>
+</Event>
+<Event>
+  <System>
+    <Provider Name="Microsoft-Windows-Kernel-Power"/>
+    <EventID>41</EventID>
+    <Level>1</Level>
+    <TimeCreated SystemTime="2026-12-28T10:05:00.0000000Z"/>
+  </System>
+  <EventData>
+    <Data Name="BugcheckCode">0</Data>
+  </EventData>
+</Event>
+<Event>
+  <System>
+    <Provider Name="Microsoft-Windows-WER-SystemErrorReporting"/>
+    <EventID>1001</EventID>
+    <Level>2</Level>
+    <TimeCreated SystemTime="2026-12-28T10:05:02.0000000Z"/>
+  </System>
+  <EventData>
+    <Data>The computer has rebooted from a bugcheck. The bugcheck was: 0x00000116</Data>
+  </EventData>
+</Event>
+<Event>
+  <System>
+    <Provider Name="Display"/>
+    <EventID>4101</EventID>
+    <Level>3</Level>
+    <TimeCreated SystemTime="2026-12-28T11:00:00.0000000Z"/>
+  </System>
+  <EventData>
+    <Data>Display driver nvlddmkm stopped responding and has successfully recovered.</Data>
+  </EventData>
+</Event>

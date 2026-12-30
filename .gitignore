@@ -67,6 +67,8 @@ Description_stats_datasets/
 !.env.example
 *.pem
 *.key
+byok.json
+.cyberlens/
 
 # Editor / OS
 *.save
@@ -76,3 +78,6 @@ Description_stats_datasets/
 Thumbs.db
 .idea/
 .vscode/
+
+# Vercel
+.vercel/

@@ -1,0 +1,154 @@
+{
+  "version": "device-solutions-v2",
+  "kinds": {
+    "kernel_oops": {
+      "cause": "The kernel hit an oops or panic. The log does not name a module.",
+      "why": "Kernel oops reports can include the faulting instruction and a call trace."
+    },
+    "kernel_alloc_fail": {
+      "cause": "The kernel could not supply a requested memory block.",
+      "why": "The call trace shows which code requested the memory."
+    },
+    "nvidia_driver": {
+      "cause": "The NVIDIA driver reported an error. The log does not show its underlying cause.",
+      "why": "NVRM lines are written by the NVIDIA kernel module."
+    },
+    "gpu_reset": {
+      "cause": "The graphics driver reported a hang or reset. The log does not show the underlying cause.",
+      "why": "The message names the graphics driver involved."
+    },
+    "app_crash": {
+      "cause": "An application crashed. The log does not show why.",
+      "why": "The log records which program ended and how. Finding the reason needs a stack trace or crash report."
+    },
+    "app_hang": {
+      "cause": "An application stopped responding. The log does not show why.",
+      "why": "The event names the application that stopped responding.",
+      "solutions": [
+        {
+          "kind": "check",
+          "text": "Open Reliability Monitor and review the hang.",
+          "command": "perfmon /rel"
+        },
+        {
+          "kind": "change",
+          "text": "Update the application."
+        }
+      ],
+      "missing": [
+        "What the application was doing when it stopped responding."
+      ]
+    },
+    "oom_kill": {
+      "cause": "The OOM killer stopped a process.",
+      "why": "The OOM report names the killed process and the memory state at that time."
+    },
+    "disk_io": {
+      "cause": "The storage stack reported errors.",
+      "why": "The device name shows where the error was reported."
+    },
+    "filesystem_error": {
+      "cause": "The filesystem reported an error. The log does not show what caused it.",
+      "why": "The error line usually names the filesystem type and device."
+    },
+    "unexpected_reboot": {
+      "cause": "The previous shutdown was unclean. The log does not show whether power loss, a crash, or a forced reset caused it.",
+      "why": "This event records that the system did not shut down cleanly.",
+      "solutions": [
+        {
+          "kind": "check",
+          "text": "Check for a bug check or crash dump from the same time.",
+          "command": "dir C:\\Windows\\Minidump"
+        },
+        {
+          "kind": "check",
+          "text": "Note whether the charger, battery, or temperature seemed unusual."
+        }
+      ],
+      "missing": [
+        "A crash dump or bug check code from the same time."
+      ]
+    },
+    "windows_bugcheck": {
+      "cause": "Windows stopped with a bug check.",
+      "why": "The stop code narrows the search. The dump analysis names the component.",
+      "solutions": [
+        {
+          "kind": "check",
+          "text": "Keep the crash dump for analysis.",
+          "command": "dir C:\\Windows\\Minidump"
+        },
+        {
+          "kind": "change",
+          "text": "Update or roll back the driver named by the dump analysis.",
+          "warning": "This changes drivers. Keep the previous version available."
+        }
+      ],
+      "missing": [
+        "An analysis of the crash dump."
+      ]
+    },
+    "whea_hardware": {
+      "cause": "Windows recorded a hardware error. The event alone does not confirm which part is faulty.",
+      "why": "WHEA events come from hardware error reporting.",
+      "solutions": [
+        {
+          "kind": "check",
+          "text": "Read the full WHEA event in Event Viewer.",
+          "command": "eventvwr.msc"
+        },
+        {
+          "kind": "check",
+          "text": "Run the vendor's hardware diagnostic."
+        },
+        {
+          "kind": "change",
+          "text": "Return any CPU or RAM overclock to stock settings."
+        },
+        {
+          "kind": "change",
+          "text": "Update BIOS/UEFI and chipset drivers for this model.",
+          "warning": "A firmware update can leave the device unusable if interrupted."
+        }
+      ],
+      "missing": [
+        "The component named in the full WHEA event."
+      ]
+    },
+    "service_failed": {
+      "cause": "A service failed.",
+      "why": "This line records the result of the failure only."
+    },
+    "driver_mismatch": {
+      "cause": "NVIDIA driver versions differ.",
+      "why": "The kernel module and userspace driver are expected to have the same version."
+    },
+    "update_failure": {
+      "cause": "A package or update operation reported a failure. The log does not show whether the system was left in a partial state.",
+      "why": "The line comes from an update or package tool."
+    },
+    "thermal_trip": {
+      "cause": "A critical temperature was reported. The log does not show why the system overheated.",
+      "why": "The message comes from thermal monitoring.",
+      "solutions": [
+        {
+          "kind": "check",
+          "text": "Check current temperatures and whether the fans spin.",
+          "command": "sensors"
+        },
+        {
+          "kind": "check",
+          "text": "Check that vents are not blocked."
+        },
+        {
+          "kind": "change",
+          "text": "Clean the vents.",
+          "warning": "Power off and unplug the device before cleaning."
+        }
+      ],
+      "missing": [
+        "The workload and temperature readings before the event."
+      ]
+    }
+  }
+}

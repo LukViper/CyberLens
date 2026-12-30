@@ -1,0 +1,61 @@
+-- Boot aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --
+2026-12-30T16:11:27+05:30 host kernel: Purging GPU memory, 0 pages freed, 0 pages still pinned, 8 pages left available.
+2026-12-30T16:11:27+05:30 host kernel: brave invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=300
+2026-12-30T16:11:27+05:30 host kernel: CPU: 10 UID: 1000 PID: 10046 Comm: brave Tainted: G           OE       7.3.8-200.fc44.x86_64 #1 PREEMPT(lazy) 
+2026-12-30T16:11:27+05:30 host kernel: Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+2026-12-30T16:11:27+05:30 host kernel: Hardware name: Example Inc. Model 1, BIOS 1.0 07/05/2024
+2026-12-30T16:11:27+05:30 host kernel: Call Trace:
+2026-12-30T16:11:27+05:30 host kernel:  <TASK>
+2026-12-30T16:11:27+05:30 host kernel:  dump_stack_lvl+0x5d/0x80
+2026-12-30T16:11:27+05:30 host kernel:  dump_header+0x43/0x1b3
+2026-12-30T16:11:27+05:30 host kernel:  oom_kill_process.cold+0xa/0xba
+2026-12-30T16:11:27+05:30 host kernel:  out_of_memory+0xfd/0x2f0
+2026-12-30T16:11:27+05:30 host kernel:  __alloc_pages_slowpath.constprop.0+0xae2/0xd20
+2026-12-30T16:11:27+05:30 host kernel:  __alloc_frozen_pages_noprof+0x3e8/0x4a0
+2026-12-30T16:11:27+05:30 host kernel: Mem-Info:
+2026-12-30T16:11:27+05:30 host kernel: active_anon:1854409 inactive_anon:868478 isolated_anon:0
+2026-12-30T16:11:27+05:30 host kernel:  active_file:4291 inactive_file:11666 isolated_file:0
+2026-12-30T16:11:27+05:30 host kernel:  unevictable:99 dirty:0 writeback:0
+2026-12-30T16:11:27+05:30 host kernel:  slab_reclaimable:70924 slab_unreclaimable:110657
+2026-12-30T16:11:27+05:30 host kernel:  mapped:15138 shmem:611761 pagetables:44278
+2026-12-30T16:11:27+05:30 host kernel:  sec_pagetables:780 bounce:0
+2026-12-30T16:11:27+05:30 host kernel:  kernel_misc_reclaimable:0
+2026-12-30T16:11:27+05:30 host kernel:  free:44029 free_pcp:490 free_cma:0
+2026-12-30T16:11:27+05:30 host kernel: Node 0 active_anon:7417636kB inactive_anon:3473912kB active_file:17164kB inactive_file:46404kB unevictable:396kB isolated(anon):0kB isolated(file):0kB mapped:60552kB dirty:0kB writeback:0kB shmem:2447044kB shmem_thp:110592kB shmem_pmdmapped:0kB anon_thp:0kB kernel_stack:37824kB pagetables:177112kB sec_pagetables:3120kB all_unreclaimable? yes Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+2026-12-30T16:11:27+05:30 host kernel: Node 0 DMA free:13312kB boost:0kB min:64kB low:80kB high:96kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB zspages:0kB present:15992kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+2026-12-30T16:11:27+05:30 host kernel: lowmem_reserve[]: 0 1505 15682 15682 15682
+2026-12-30T16:11:27+05:30 host kernel: Node 0 DMA32 free:62564kB boost:0kB min:5864kB low:7328kB high:8792kB reserved_highatomic:0kB free_highatomic:0kB active_anon:889332kB inactive_anon:246184kB active_file:44kB inactive_file:7188kB unevictable:0kB writepending:0kB zspages:253944kB present:1607344kB managed:1541496kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+2026-12-30T16:11:27+05:30 host kernel: lowmem_reserve[]: 0 0 14176 14176 14176
+2026-12-30T16:11:27+05:30 host kernel: Node 0 Normal free:100240kB boost:43008kB min:104660kB low:120072kB high:135484kB reserved_highatomic:0kB free_highatomic:0kB active_anon:6530244kB inactive_anon:3225788kB active_file:18008kB inactive_file:38588kB unevictable:396kB writepending:0kB zspages:3430076kB present:14868480kB managed:14517208kB mlocked:252kB bounce:0kB free_pcp:1960kB local_pcp:248kB free_cma:0kB
+2026-12-30T16:11:27+05:30 host kernel: lowmem_reserve[]: 0 0 0 0 0
+2026-12-30T16:11:27+05:30 host kernel: Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 2*2048kB (UM) 2*4096kB (M) = 13312kB
+2026-12-30T16:11:27+05:30 host kernel: Node 0 DMA32: 563*4kB (UME) 747*8kB (UME) 380*16kB (UME) 278*32kB (UME) 147*64kB (UME) 94*128kB (UME) 42*256kB (UME) 8*512kB (UM) 3*1024kB (ME) 0*2048kB 0*4096kB = 62564kB
+2026-12-30T16:11:27+05:30 host kernel: Node 0 Normal: 2094*4kB (UME) 2169*8kB (UME) 543*16kB (UME) 641*32kB (UME) 402*64kB (UME) 129*128kB (UME) 12*256kB (UE) 0*512kB 0*1024kB 0*2048kB 0*4096kB = 100240kB
+2026-12-30T16:11:27+05:30 host kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+2026-12-30T16:11:27+05:30 host kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+2026-12-30T16:11:27+05:30 host kernel: 628443 total pagecache pages
+2026-12-30T16:11:27+05:30 host kernel: 595 pages in swap cache
+2026-12-30T16:11:27+05:30 host kernel: Free swap  = 4kB
+2026-12-30T16:11:27+05:30 host kernel: Total swap = 8388604kB
+2026-12-30T16:11:27+05:30 host kernel: 4122954 pages RAM
+2026-12-30T16:11:27+05:30 host kernel: 0 pages HighMem/MovableOnly
+2026-12-30T16:11:27+05:30 host kernel: 104438 pages reserved
+2026-12-30T16:11:27+05:30 host kernel: 0 pages cma reserved
+2026-12-30T16:11:27+05:30 host kernel: 0 pages hwpoisoned
+2026-12-30T16:11:27+05:30 host kernel: Memory cgroup min protection 256000kB -- low protection 0kB
+2026-12-30T16:11:27+05:30 host kernel: Tasks state (memory values in pages):
+2026-12-30T16:11:27+05:30 host kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-30T16:11:27+05:30 host kernel: [    586]     0   586    31350      286      280        4         2   155648      297          -250 systemd-journal
+2026-12-30T16:11:27+05:30 host kernel: [    615]     0   615     3825       32       28        4         0    73728      220             0 systemd-userdbd
+2026-12-30T16:11:27+05:30 host kernel: [    623]   193   623     5826      272      268        4         0    90112      604             0 systemd-resolve
+2026-12-30T16:11:27+05:30 host kernel: [    634]     0   634    10440      502      498        4         0   102400     1114         -1000 systemd-udevd
+2026-12-30T16:11:27+05:30 host kernel: [   4000]  1000  4000  2000000  1000000  990000  5000  5000  8000000  500000  200 java
+2026-12-30T16:11:27+05:30 host kernel: [   4001]  1000  4001  1000000   250000  240000  5000  5000  4000000  250000  200 java
+2026-12-30T16:11:27+05:30 host kernel: [   5000]  1000  5000  1000000   200000  190000  5000  5000  4000000  100000  200 MainThread
+2026-12-30T16:11:27+05:30 host kernel: [   9799]  1000  9799  1000000    85000   84000   500   500  4000000  300000  300 brave
+2026-12-30T16:11:27+05:30 host kernel: [   9800]  1000  9800  1000000    50000   49000   500   500  4000000  100000  300 brave
+2026-12-30T16:11:27+05:30 host kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium-9620.scope,task=brave,pid=9799,uid=1000
+2026-12-30T16:11:27+05:30 host kernel: Out of memory: Killed process 9799 (brave) total-vm:1519328172kB, anon-rss:337456kB, file-rss:16kB, shmem-rss:4896kB, UID:1000 pgtables:4092kB oom_score_adj:300
+2026-12-30T16:11:27+05:30 host systemd[2000]: app-org.chromium.Chromium-9620.scope: The kernel OOM killer killed some processes in this unit.
+2026-12-30T16:11:28+05:30 host systemd[2000]: app-org.chromium.Chromium-9620.scope: Failed with result 'oom-kill'.
+2026-12-30T16:11:27+05:30 host kernel: NVRM: nvCheckOkFailedNoLog: Check failed: Out of memory [NV_ERR_NO_MEMORY] (0x00000051) returned from _memdescAllocInternal(pMemDesc) @ mem_desc.c:1196

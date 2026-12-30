@@ -1,0 +1,3 @@
+bug_id,"product","component","assigned_to","bug_status","short_desc","changeddate","bug_severity"
+2428800,"Fedora","kernel",,"NEW","nvidia_uvm allocation failure after driver 620 update on Fedora","2026-11-10 18:56:49","urgent"
+2435968,"Fedora","xorg-x11-drv-nvidia",,"NEW","Update NVIDIA driver and rebuild kmod after kernel upgrade","2026-11-10 19:08:08","unspecified"

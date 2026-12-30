@@ -111,6 +111,9 @@ def create_app(
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB log upload cap
     app.register_blueprint(create_api_blueprint(data_dir=root, store=store))
+    from cyberlens.device_api import create_device_blueprint
+
+    app.register_blueprint(create_device_blueprint({}))
 
     origin = cors_origin if cors_origin is not None else os.environ.get("CYBERLENS_CORS_ORIGIN", "*")
 

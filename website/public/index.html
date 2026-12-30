@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberLens: find out why your computer crashed</title>
+  <meta name="description" content="Download CyberLens, a desktop app that reads your computer's logs and explains crashes, freezes, and memory problems in plain language.">
+  <meta name="theme-color" content="#10161c">
+  <meta property="og:title" content="CyberLens: find out why your computer crashed">
+  <meta property="og:description" content="A desktop app that reads your computer's logs and explains what went wrong.">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="30" height="30">CyberLens</a>
+    <nav aria-label="Sections">
+      <a href="#sample">Sample report</a>
+      <a href="#finds">What it finds</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#download">Install</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <h1>Find out why your computer crashed.</h1>
+      <div class="hero-row">
+        <p class="lede">CyberLens reads the logs your computer already keeps. It tells you what went wrong, how sure it is, and what to check first.</p>
+        <div class="cta">
+          <a class="button" href="/downloads/CyberLens-0.3.0.zip" download data-download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
+            <span data-download-label>Download for Linux</span>
+          </a>
+          <p class="meta">Version <span data-version>0.3.0</span>, <span data-size>82 KB</span> zip. Needs Python 3.10 or newer.</p>
+        </div>
+      </div>
+
+      <figure class="translate">
+        <div class="raw">
+          <p class="plain-label">What the log says</p>
+          <pre><code>brave invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0
+Free swap  = <mark>4kB</mark>
+Total swap = 8388604kB
+[   4000]  1000  4000  2000000  1000000  990000  5000  5000  8000000  500000  200 <mark>java</mark>
+oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,<mark>global_oom</mark>
+Out of memory: Killed process 9799 (<mark>brave</mark>) total-vm:1519328172kB, anon-rss:337456kB</code></pre>
+        </div>
+        <div class="plain">
+          <p class="plain-label">What CyberLens tells you</p>
+          <p class="plain-title">Ran out of memory and closed brave</p>
+          <p>The whole system ran out of memory and swap was exhausted. <strong>java</strong> was the largest memory user at 7.6 GiB, so it is the likely main contributor.</p>
+        </div>
+      </figure>
+    </section>
+
+    <section id="sample" class="wrap section">
+      <h2>Try a sample report</h2>
+      <p class="intro">These findings come from running CyberLens on test logs. Pick a problem to see how the app explains it.</p>
+      <div class="report" id="report" aria-busy="true">
+        <p class="report-status">Loading the sample report…</p>
+        <noscript><p class="report-status">Turn on JavaScript to browse the sample report.</p></noscript>
+      </div>
+    </section>
+
+    <section id="finds" class="wrap section split">
+      <div>
+        <h2>What it finds</h2>
+        <p class="intro">A scan covers up to the last 7 days, including earlier boots. Repeated reports of the same event are merged into one problem.</p>
+        <dl class="confidence">
+          <div><dt class="tag confirmed">Confirmed</dt><dd>The logs state this cause directly.</dd></div>
+          <div><dt class="tag likely">Likely</dt><dd>The logs point to this cause but do not prove it.</dd></div>
+          <div><dt class="tag unknown">Cause unknown</dt><dd>The logs show what happened but not why.</dd></div>
+        </dl>
+      </div>
+      <dl class="finds">
+        <div><dt>Memory</dt><dd>Out-of-memory kills, with the swap left and the programs that used the most.</dd></div>
+        <div><dt>Graphics</dt><dd>GPU resets and NVIDIA driver errors.</dd></div>
+        <div><dt>Storage</dt><dd>Disk read and write errors and filesystem errors.</dd></div>
+        <div><dt>Apps and services</dt><dd>Programs that crashed or hung, and background services that failed.</dd></div>
+        <div><dt>System</dt><dd>Kernel errors, unexpected reboots, overheating, and failed updates.</dd></div>
+      </dl>
+    </section>
+
+    <section id="privacy" class="band">
+      <div class="wrap split">
+        <h2>It reads your logs and leaves the fixing to you.</h2>
+        <div class="prose">
+          <p><strong>Scans stay on your computer.</strong> CyberLens never installs software or changes system settings. Safe checks come first, and steps that change your system carry a warning.</p>
+          <p><strong>Web search is off until you turn it on.</strong> Tick “Search the web too” and CyberLens looks up the problem on public bug trackers and forums, using your device model and software versions.</p>
+          <p><strong>The AI assistant is optional.</strong> Connect OpenAI, Anthropic, Groq, OpenRouter, a local Ollama model, or another compatible service. When you ask a question, details from the report go to that provider. Your API key is saved in plain text in your user folder.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="wrap section">
+      <h2>Download and start</h2>
+      <p class="intro">One zip file works on both systems. There are no extra Python packages to install.</p>
+      <div class="tabs" role="tablist" aria-label="Operating system">
+        <button role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="true">Linux</button>
+        <button role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="false" tabindex="-1">Windows (experimental)</button>
+      </div>
+
+      <div class="install">
+        <div>
+          <div role="tabpanel" id="panel-linux" aria-labelledby="tab-linux">
+            <ol class="steps">
+              <li>
+                <h3>Make sure Tkinter is installed</h3>
+                <p>CyberLens draws its window with Tkinter, which some distributions package separately.</p>
+                <label class="picker">Your distribution
+                  <select id="distro">
+                    <option value="sudo apt install python3-tk unzip">Debian, Ubuntu, Mint</option>
+                    <option value="sudo dnf install python3-tkinter unzip">Fedora</option>
+                    <option value="sudo pacman -S tk unzip">Arch</option>
+                    <option value="sudo zypper install python3-tk unzip">openSUSE</option>
+                  </select>
+                </label>
+                <div class="cmd"><code id="distro-cmd">sudo apt install python3-tk unzip</code><button type="button" data-copy>Copy</button></div>
+              </li>
+              <li>
+                <h3>Unpack and start</h3>
+                <p>Run this in the folder where you saved the zip. The first scan starts on its own.</p>
+                <div class="cmd"><code>unzip <span data-file>CyberLens-0.3.0.zip</span> &amp;&amp; sh CyberLens/start-cyberlens.sh</code><button type="button" data-copy>Copy</button></div>
+              </li>
+              <li>
+                <h3>Open it again later</h3>
+                <div class="cmd"><code>sh CyberLens/start-cyberlens.sh</code><button type="button" data-copy>Copy</button></div>
+              </li>
+            </ol>
+          </div>
+          <div role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" hidden>
+            <p class="notice">Windows support has only been tested with sample logs, so it may miss problems or fail on a real PC.</p>
+            <ol class="steps">
+              <li>
+                <h3>Install Python</h3>
+                <p>Get Python 3.10 or newer from <a href="https://www.python.org/downloads/windows/">python.org</a> and keep the default “tcl/tk and IDLE” option.</p>
+              </li>
+              <li>
+                <h3>Extract the zip</h3>
+                <p>Right-click the download and choose <strong>Extract All</strong>.</p>
+              </li>
+              <li>
+                <h3>Start CyberLens</h3>
+                <p>Open the extracted <strong>CyberLens</strong> folder and double-click <strong>Start CyberLens.bat</strong>.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <aside class="file" aria-label="Download details">
+          <p class="file-name" data-file>CyberLens-0.3.0.zip</p>
+          <dl>
+            <div><dt>Version</dt><dd data-version>0.3.0</dd></div>
+            <div><dt>Size</dt><dd data-size>82 KB</dd></div>
+            <div><dt>Requires</dt><dd>Python 3.10+</dd></div>
+          </dl>
+          <a class="button" href="/downloads/CyberLens-0.3.0.zip" download data-download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download zip
+          </a>
+          <details>
+            <summary>SHA-256 checksum</summary>
+            <code id="sha">1c8bc5f3da9f616f6d223b9811e4cba5efcf52b5826bce373974ac343b9f8d97</code>
+          </details>
+        </aside>
+      </div>
+      <p class="sr" id="announce" role="status"></p>
+    </section>
+
+    <section class="wrap section split faq">
+      <h2>Questions</h2>
+      <div>
+        <details>
+          <summary>Why does the scan find no logs?</summary>
+          <p>On Linux, CyberLens reads the systemd journal. Your account usually needs to be in the <code>systemd-journal</code>, <code>wheel</code>, or <code>adm</code> group to see system-wide logs.</p>
+        </details>
+        <details>
+          <summary>Do I need an AI account?</summary>
+          <p>No. Scanning, explanations, and suggested steps all work offline without one. The assistant is only for follow-up questions.</p>
+        </details>
+        <details>
+          <summary>Does it run on macOS or phones?</summary>
+          <p>No. CyberLens supports Linux, with experimental support for Windows.</p>
+        </details>
+        <details>
+          <summary>How do I remove it?</summary>
+          <p>Delete the CyberLens folder. To remove your last report and settings too, delete <code>~/.config/cyberlens</code> on Linux or <code>%APPDATA%\cyberlens</code> on Windows.</p>
+        </details>
+        <details>
+          <summary>Where is the security log analyzer?</summary>
+          <p>This download contains the device health app. The separate tool for analyzing security logs is in the <a href="https://github.com/LukViper/CyberLens">source repository</a>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>CyberLens is a research prototype.</span>
+    <a href="https://github.com/LukViper/CyberLens">Source on GitHub</a>
+    <a href="https://github.com/LukViper/CyberLens/issues">Report a problem</a>
+  </footer>
+</body>
+</html>

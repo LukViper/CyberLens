@@ -1,0 +1,225 @@
+[
+ {
+  "title": "Ran out of memory and closed brave",
+  "group": "serious",
+  "severity": "Serious",
+  "culprit": "Victim: brave",
+  "confidence": "confirmed",
+  "confidence_label": "Confirmed",
+  "confidence_hint": "The logs state this cause directly.",
+  "cause": "The whole system ran out of memory and swap was exhausted (4 KiB free of 8.0 GiB).",
+  "why": "brave was the process killed. Its oom_score_adj was 300, which makes the kernel more likely to pick it. brave made the memory request that triggered the kill, which does not mean it used the most memory. java was the largest memory user at 7.6 GiB (70% of the total in the table). It is the likely main contributor.",
+  "time": "16:11",
+  "memory": [
+   {
+    "name": "java",
+    "total": "7.6 GiB",
+    "share": "70%"
+   },
+   {
+    "name": "brave",
+    "total": "2.0 GiB",
+    "share": "19%"
+   },
+   {
+    "name": "MainThread",
+    "total": "1.1 GiB",
+    "share": "11%"
+   }
+  ],
+  "evidence": [
+   "Out of memory: Killed process 9799 (brave) total-vm:1519328172kB, anon-rss:337456kB, file-rss:16kB, shmem-rss:4896kB, UID:1000 pgtables:4092kB oom_score_adj:300",
+   "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium-9620.scope,task=brave,pid=9799,uid=1000",
+   "brave invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=300"
+  ],
+  "steps": [
+   {
+    "name": "Check first",
+    "items": [
+     {
+      "text": "Check current memory and swap use.",
+      "command": "free -h; swapon --show; cat /proc/pressure/memory",
+      "warning": null
+     },
+     {
+      "text": "List the largest processes with their full command lines.",
+      "command": "ps -eo pid,rss,args --sort=-rss | head -15",
+      "warning": null
+     }
+    ]
+   },
+   {
+    "name": "Then try a fix",
+    "items": [
+     {
+      "text": "Reduce the memory used by java, the largest user at kill time: close unused work or set a memory limit in that application.",
+      "command": null,
+      "warning": "Closing applications can lose unsaved work, and a limit that is too low can make the application fail."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Storage I/O error",
+  "group": "serious",
+  "severity": "Serious",
+  "culprit": "Culprit: nvme0n1",
+  "confidence": "unknown",
+  "confidence_label": "Cause unknown",
+  "confidence_hint": "The logs show what happened but not why.",
+  "cause": "The storage stack reported errors on nvme0n1. The log does not show whether the disk, connection, or driver is at fault.",
+  "why": "The device name shows where the error was reported.",
+  "time": "11:02",
+  "memory": [],
+  "evidence": [
+   "2026-12-30T11:02:10+05:30 host kernel: nvme0n1: I/O error, dev nvme0n1, sector 1234"
+  ],
+  "steps": [
+   {
+    "name": "Check first",
+    "items": [
+     {
+      "text": "Check the disk's health report.",
+      "command": "sudo smartctl -a /dev/nvme0n1",
+      "warning": null
+     }
+    ]
+   },
+   {
+    "name": "Then try a fix",
+    "items": [
+     {
+      "text": "Copy important files to another disk now.",
+      "command": null,
+      "warning": "Copying from a failing disk adds load. Copy the most important files first."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "node crashed",
+  "group": "serious",
+  "severity": "Serious",
+  "culprit": "Culprit: node",
+  "confidence": "unknown",
+  "confidence_label": "Cause unknown",
+  "confidence_hint": "The logs show what happened but not why.",
+  "cause": "node crashed with SIGABRT. The log does not show why.",
+  "why": "The log records which program ended and how. Finding the reason needs a stack trace or crash report.",
+  "time": "14:14",
+  "memory": [],
+  "evidence": [
+   "2026-12-30T14:14:45+05:30 host coredump: pid=241379 sig=6 exe=/usr/bin/node corefile=present"
+  ],
+  "steps": [
+   {
+    "name": "Check first",
+    "items": [
+     {
+      "text": "Read the stack trace of the latest crash.",
+      "command": "coredumpctl info 241379",
+      "warning": null
+     },
+     {
+      "text": "See which updates are available.",
+      "command": "dnf check-update",
+      "warning": null
+     }
+    ]
+   },
+   {
+    "name": "Then try a fix",
+    "items": [
+     {
+      "text": "Update or reinstall node.",
+      "command": null,
+      "warning": "This changes your system. Save your work and make sure you can undo it."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "bluetooth failed",
+  "group": "minor",
+  "severity": "Minor",
+  "culprit": "Culprit: bluetooth.service",
+  "confidence": "unknown",
+  "confidence_label": "Cause unknown",
+  "confidence_hint": "The logs show what happened but not why.",
+  "cause": "The service failed with result 'exit-code'. This line does not say why.",
+  "why": "This line records the result of the failure only.",
+  "time": "13:17",
+  "memory": [],
+  "evidence": [
+   "2026-12-30T13:17:00+05:30 host systemd[1]: bluetooth.service: Failed with result 'exit-code'."
+  ],
+  "steps": [
+   {
+    "name": "Check first",
+    "items": [
+     {
+      "text": "List units that are failing now.",
+      "command": "systemctl --failed; systemctl --user --failed",
+      "warning": null
+     }
+    ]
+   },
+   {
+    "name": "Then try a fix",
+    "items": [
+     {
+      "text": "Fix the cause shown in the log, then restart the unit.",
+      "command": null,
+      "warning": "This changes your system. Save your work and make sure you can undo it."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "NVIDIA driver discrepancy",
+  "group": "minor",
+  "severity": "Minor",
+  "culprit": "Culprit: nvidia 620.85.02",
+  "confidence": "unknown",
+  "confidence_label": "Cause unknown",
+  "confidence_hint": "The logs show what happened but not why.",
+  "cause": "The NVIDIA driver reported that it was out of memory. The log does not say why.",
+  "why": "NVRM lines are written by the NVIDIA kernel module.",
+  "time": "16:11",
+  "memory": [],
+  "evidence": [
+   "2026-12-30T16:11:27+05:30 host kernel: NVRM: nvCheckOkFailedNoLog: Check failed: Out of memory [NV_ERR_NO_MEMORY] (0x00000051) returned from _memdescAllocInternal(pMemDesc) @ mem_desc.c:1196"
+  ],
+  "steps": [
+   {
+    "name": "Check first",
+    "items": [
+     {
+      "text": "Compare the loaded module with the userspace driver.",
+      "command": "cat /proc/driver/nvidia/version; nvidia-smi",
+      "warning": null
+     },
+     {
+      "text": "See which updates are available.",
+      "command": "dnf check-update",
+      "warning": null
+     }
+    ]
+   },
+   {
+    "name": "Then try a fix",
+    "items": [
+     {
+      "text": "Update the NVIDIA driver with your distribution's packages.",
+      "command": "sudo dnf upgrade --refresh",
+      "warning": "This changes drivers or the kernel. Keep the previous version available in case the system fails to start."
+     }
+    ]
+   }
+  ]
+ }
+]

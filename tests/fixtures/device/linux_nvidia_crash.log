@@ -1,0 +1,20 @@
+Dec 29 02:13:02 host kernel: python3: vmemmap alloc failure: order:9, mode:0x4cc0(GFP_KERNEL|__GFP_RETRY_MAYFAIL), nodemask=(null)
+Dec 29 02:13:02 host kernel: CPU: 10 UID: 1000 PID: 240486 Comm: python3 Tainted: G           OE       7.3.8-200.fc44.x86_64 #1
+Dec 29 02:13:02 host kernel: Hardware name: ASUSTeK COMPUTER INC. ASUS TUF Gaming F15 FX506HF_FX506HF/FX506HF, BIOS FX506HF.312 07/05/2024
+Dec 29 02:13:02 host kernel: Call Trace:
+Dec 29 02:13:02 host kernel:  dump_stack_lvl+0x5d/0x80
+Dec 29 02:13:02 host kernel:  warn_alloc+0x171/0x1c0
+Dec 29 02:13:02 host kernel:  devmem_alloc_pagemap+0xcb/0x1c0 [nvidia_uvm]
+Dec 29 02:13:02 host kernel:  uvm_ioctl+0x15ac/0x1f90 [nvidia_uvm]
+Dec 29 02:13:03 host kernel: NVRM: nvAssertOkFailedNoLog: Assertion failed: Invalid data passed [NV_ERR_INVALID_DATA] returned from PlatformRequestHandler failed to get platform power mode from SBIOS
+Dec 29 02:13:04 host kernel: NVRM: RmHandleDNotifierEvent: Failed to handle ACPI D-Notifier event, status=0x11
+Dec 29 02:13:05 host kernel: NVRM: extra assertion one
+Dec 29 02:13:06 host kernel: NVRM: extra assertion two
+Dec 29 02:13:07 host kernel: NVRM: extra assertion three
+Dec 29 02:13:08 host kernel: NVRM: extra assertion four
+Dec 29 02:14:45 host coredump: pid=241379 sig=6 exe=/usr/bin/node corefile=present
+Dec 29 02:16:08 host kernel: app[42]: segfault at 0 ip 00007f00 sp 00007ffd error 4 in broken-app[123]
+Dec 29 02:17:00 host systemd[1]: bluetooth.service: Failed with result 'exit-code'.
+Dec 29 02:18:00 host kernel: Out of memory: Killed process 999 (chrome) total-vm:123kB
+Dec 29 02:19:00 host kernel: nvme0n1: I/O error, dev nvme0n1, sector 1234
+Dec 29 03:06:30 host updateguard-desktop[310717]: Failed to apply scheduling attributes to thread 310738: Operation not permitted
